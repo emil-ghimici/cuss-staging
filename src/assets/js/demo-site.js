@@ -244,11 +244,12 @@
 
   /* ---------- Wholesale form ---------- */
   // Delivery mornings (2026-11-24): the coming seven days from the first morning the 2pm cut-off allows, and a
-  // calendar for later dates (up to 8 weeks). A day that can't be booked stays in its place, greyed, with its reason
+  // list of seven-day blocks for later dates (up to 8 weeks; 2026-12-02: a month grid's seven
+  // columns were about 39 px on a 360 px phone), each opening underneath in the same layout as the row. A day that can't be booked stays in its place, greyed, with its reason
   // in a tip: Sundays (the van goes out Monday to Saturday), the public holidays the bakery closes for, and weekdays
   // the owner's opening hours mark "Closed all day". In the real app a published roster with no van shift greys a day
   // too ("No van out that day"); the website only ever learns that, never who works when.
-  var ws = $('[data-ws]'), orderNo = D.nextOrder, pick = null, calMonth = null;
+  var ws = $('[data-ws]'), orderNo = D.nextOrder, pick = null, openBlocks = {};
   var MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   var MONTH = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
   var SHORT = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
@@ -281,21 +282,19 @@
       now.min < 14 * 60 ? 'Order by 2pm today for tomorrow morning.' : 'It’s past today’s 2pm cut-off, so the first delivery is ' + D.dayNames[wd(f)] + '.';
     if (!$('[data-cal]').hidden) renderCal();
   }
+  function blockLabel(a, b) {                                              // "Fri 4 – Thu 10 Dec", "Mon 28 Dec – Sun 3 Jan"
+    var same = a.getUTCMonth() === b.getUTCMonth();
+    return SHORT[wd(a)] + ' ' + a.getUTCDate() + (same ? '' : ' ' + MON[a.getUTCMonth()]) + ' – ' + SHORT[wd(b)] + ' ' + b.getUTCDate() + ' ' + MON[b.getUTCMonth()];
+  }
   function renderCal() {
-    var f = firstMorning(), l = lastMorning();
-    if (!calMonth) calMonth = new Date(Date.UTC(f.getUTCFullYear(), f.getUTCMonth(), 1));
-    var y = calMonth.getUTCFullYear(), m = calMonth.getUTCMonth(), first = new Date(Date.UTC(y, m, 1));
-    var prevOk = new Date(Date.UTC(y, m, 0)) >= f, nextOk = new Date(Date.UTC(y, m + 1, 1)) <= l;
-    var html = '<div class="cal-head"><p class="cal-title" aria-live="polite">' + MONTH[m] + ' ' + y + '</p>' +
-      '<button class="b" type="button" data-cal-move="-1"' + (prevOk ? '' : ' disabled') + '>‹ Previous month</button>' +
-      '<button class="b" type="button" data-cal-move="1"' + (nextOk ? '' : ' disabled') + '>Next month ›</button></div><div class="cal-grid" role="group" aria-label="' + MONTH[m] + ' ' + y + '">';
-    SHORT.forEach(function (d) { html += '<span class="wdh" aria-hidden="true">' + d + '</span>'; });
-    // Whole weeks before the first bookable morning (or after the last) aren't drawn: the grid starts on the Monday of
-    // the first week that has one
-    var start = first < f ? addDays(f, -wd(f)) : addDays(first, -wd(first)), end = new Date(Date.UTC(y, m + 1, 0));
-    if (end > l) end = addDays(l, 6 - wd(l));
-    for (var dt = start; dt <= end; dt = addDays(dt, 1)) html += dt.getUTCMonth() !== m || dt < f || dt > l ? '<span class="out"></span>' : dayBtn(dt, true);
-    html += '</div><p class="cnote">For demo purposes, the days follow the opening hours only. In the real app, a day with no van on the roster is greyed out too, and the website only ever learns that, never who works when.</p>';
+    // Seven-day blocks carry on from the row above (days 8 to 56); each opens underneath, several at once
+    var f = firstMorning(), html = '';
+    for (var n = 1; n < 8; n++) {
+      var a = addDays(f, 7 * n), b = addDays(a, 6), open = !!openBlocks[n], lbl = blockLabel(a, b);
+      html += '<button class="b blk" type="button" data-blk="' + n + '" aria-expanded="' + open + '">' + lbl + '</button>';
+      if (open) { html += '<div class="week7" role="group" aria-label="' + lbl + '">'; for (var i = 0; i < 7; i++) html += dayBtn(addDays(a, i)); html += '</div>'; }
+    }
+    html += '<p class="cnote">For demo purposes, the days follow the opening hours only. In the real app, a day with no van on the roster is greyed out too, and the website only ever learns that, never who works when.</p>';
     $('[data-cal]').innerHTML = html;
   }
   renderDays();
@@ -351,8 +350,8 @@
     }
     var t = e.target.closest('[data-cal-toggle]');
     if (t) { var cal = $('[data-cal]'); cal.hidden = !cal.hidden; t.setAttribute('aria-expanded', String(!cal.hidden)); if (!cal.hidden) renderCal(); return; }
-    var mv = e.target.closest('[data-cal-move]');
-    if (mv) { calMonth = new Date(Date.UTC(calMonth.getUTCFullYear(), calMonth.getUTCMonth() + (+mv.getAttribute('data-cal-move')), 1)); renderCal(); }
+    var bk = e.target.closest('[data-blk]');
+    if (bk) { var n = bk.getAttribute('data-blk'); openBlocks[n] = !openBlocks[n]; renderCal(); var back = $('[data-blk="' + n + '"]', ws); if (back) back.focus(); }
   });
   ws.addEventListener('submit', function (e) {
     e.preventDefault();

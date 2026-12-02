@@ -72,7 +72,7 @@
 .wtable tfoot th,.wtable tfoot td{font-weight:700;font-size:18px;border-bottom:0}
 @media (max-width:520px){.wtable thead th:nth-child(2),.wtable td:nth-child(2){display:none}.wtable input{width:72px}}
 /* Delivery mornings: the coming seven days in one row (sevenths), weekday over date; a day that can't be booked stays
-   in its place, greyed, its reason in a tip (hover, tap, focus); a calendar opens underneath for later dates */
+   in its place, greyed, its reason in a tip (hover, tap, focus); seven-day blocks open underneath for later dates */
 .week7{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
 .dayb{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:64px;padding:6px 2px;border:2px solid var(--bk-btn);border-radius:10px;background:var(--bk-surface);color:var(--bk-ink);font:700 16px/1.15 var(--font-sans);cursor:pointer;text-align:center}
 .dayb small{font:400 14px/1.2 var(--font-sans)}
@@ -86,13 +86,13 @@
 .calb{width:100%;margin-top:var(--space-2)}
 .calb[aria-expanded="true"]{background:var(--bk-sunk)}
 .cal{margin-top:var(--space-2);padding:var(--space-3);border:2px solid var(--bk-line);border-radius:12px;background:var(--bk-bg)}
-.cal-head{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-2);margin-bottom:var(--space-2)}
-.cal-title{grid-column:1/-1;margin:0;text-align:center;font-weight:700;font-size:18px}
-.cal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
-.cal-grid .wdh{text-align:center;font-size:14px;font-weight:700;color:var(--bk-muted);padding:4px 0}
-.cal-grid .dayb{min-height:48px}
-.cal-grid .out{min-height:48px}
-.cal .cnote{margin-top:var(--space-3)}
+/* Later dates as seven-day blocks (2026-12-02), each a full-width outlined button opening its days underneath */
+.cal{display:grid;gap:var(--space-2)}
+.cal[hidden]{display:none}
+.blk{width:100%}
+.blk[aria-expanded="true"]{background:var(--bk-sunk)}
+.cal .week7{margin-bottom:var(--space-2)}
+.cal .cnote{margin-top:var(--space-2)}
 .tip{position:fixed;z-index:40;max-width:240px;padding:8px 12px;border-radius:8px;background:var(--bk-btn);color:var(--bk-on-btn);font:700 15px/1.35 var(--font-sans);text-align:center;pointer-events:none;box-shadow:0 6px 18px rgba(0,0,0,.25)}
 .ws-send .b{width:100%}
 .reasons{margin:var(--space-2) 0 0;padding-left:20px;color:var(--bk-muted)}
