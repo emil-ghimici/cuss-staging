@@ -11,7 +11,7 @@
 .toc{border-left:var(--border-divider-w) solid var(--divider);padding-left:var(--space-4)}
 .toc-h{font:500 14px/1.4 var(--font-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-muted);margin:0 0 var(--space-2)}
 .toc a{display:flex;align-items:center;min-height:var(--target-min);color:var(--ink-muted);text-decoration:none;border-left:3px solid transparent;margin-left:calc(-1 * var(--space-4) - 2px);padding-left:var(--space-4);font-size:17px}
-.toc a:hover{color:var(--signal)}
+@media (hover:hover){.toc a:hover{color:var(--signal)}}
 .toc a.on{color:var(--signal);border-left-color:var(--signal)}
 .toc-m{display:none;margin-bottom:var(--space-6)}
 .toc-m ol{margin:0;padding-left:var(--space-5)}

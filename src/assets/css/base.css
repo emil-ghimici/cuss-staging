@@ -16,7 +16,7 @@ p{margin:0 0 var(--space-4)}
 strong,b{font-weight:700}
 
 a{color:var(--signal);text-decoration-thickness:2px;text-underline-offset:3px}
-a:hover{text-decoration-thickness:3px}
+@media (hover:hover){a:hover{text-decoration-thickness:3px}}
 :focus-visible{outline:var(--focus-w) solid var(--signal);outline-offset:2px}
 
 .wrap{max-width:var(--container);margin:0 auto;padding:0 var(--space-6)}

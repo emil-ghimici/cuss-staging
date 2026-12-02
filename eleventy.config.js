@@ -10,6 +10,7 @@ import { writeOgImages, ogSlug } from './src/_lib/og.js';
 import { checkMotionGuard } from './src/_lib/motion-guard.js';
 import { checkNameGuard } from './src/_lib/name-guard.js';
 import { checkCountGuard } from './src/_lib/count-guard.js';
+import { checkHoverGuard } from './src/_lib/hover-guard.js';
 import { count } from './src/_lib/count.js';
 import { transformSync } from 'esbuild';
 
@@ -84,6 +85,8 @@ export default function (cfg) {
   cfg.on('eleventy.before', () => checkNameGuard());
   // Build check: no count built by hand in the demos; every count goes through the one helper (src/_lib/count-guard.js)
   cfg.on('eleventy.before', () => checkCountGuard());
+  // Build check: hover effects only on devices that hover (src/_lib/hover-guard.js)
+  cfg.on('eleventy.before', () => checkHoverGuard());
 
   // Open Graph images: one per page, rendered after the build from each page's og:title (src/_lib/og.js)
   cfg.addFilter('ogSlug', ogSlug);

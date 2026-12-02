@@ -27,12 +27,15 @@ headless profile otherwise serves a stale page after a rebuild.
 - `node scripts/dev/shot.mjs <url> <out.png> [width] [light|dark] [waitMs] [scrollY] [height] [js]` takes a screenshot (`REDUCE=1` for reduced motion).
 - `node scripts/dev/contrast.mjs <base-url> <width> <path>...` checks text contrast in both themes (4.5:1, 3:1 for large text). `MIN=21` makes everything fail: a sanity check that the probe still works.
 - `node scripts/dev/contrast-gear.mjs <base-url> <width>` (2026-11-27) opens the header's settings gear and checks everything in its panel in both themes, with motion on and off, at rest, on hover and with keyboard focus: text 4.5:1, icons, outlines, the panel's edge and the gear's outline 3:1. `contrast.mjs` reads text only; a floating panel with the page's background needs an edge of at least 3:1 or the page behind it reads as part of it. `MIN=21` is its sanity run (140 fails).
+- `node scripts/dev/phone-check.mjs <base-url> <path>[|<js to run first>]...` (2026-11-27) checks every page at 360 and 375 px in both themes with touch on: text at least 14 px, everything tappable at least 48 × 48 px (links inside a sentence and visually hidden inputs whose label is the target are exempt). Exit 1 on any break.
+- `node scripts/dev/copy-line.mjs <base-url> <path>...` (2026-12-02) checks every copy button at 360 to 1920 px: a short value (an address) shares the button's line, and "Copy the message" sits in the action row right under the preview. It plants one break of each kind on the first page and fails if it misses either. Allowed: the website demo's "Copy" (its pair under the address).
+- `node scripts/dev/inset.mjs <base-url> <path>...` (2026-12-02) checks every bordered box inside another bordered box at 360, 768 and 1280 px: it sits in from its container's edges by at least the container's padding. Plants a flush box in a card and must catch it; its allow-list (the "On this page" marker line) must still match.
 - `node scripts/dev/font-swap.mjs <base-url> <width> <path>...` checks that headings wrap the same with the fallback fonts as with the web fonts (a mismatch shifts the page when the fonts arrive).
 - `node scripts/dev/shifts.mjs <url> [width]` logs layout shifts on a phone-sized, CPU-throttled load; `node scripts/dev/longtasks.mjs <url> [width]` profiles the load and lists the heaviest functions.
 
 ## Windows / Git Bash
 
-- Prefix with `MSYS_NO_PATHCONV=1` whenever an argument is a path or starts with `/` (URL paths, `PATH_PREFIX=/cuss-staging/` for staging builds), or Git Bash rewrites it into a Windows path.
+- Prefix with `MSYS_NO_PATHCONV=1` whenever an argument is a path or starts with `/` (URL paths, `PATH_PREFIX=/cuss-staging/` for staging builds), or Git Bash rewrites it into a Windows path and the check silently opens the wrong address (a first phone-check run once "passed" on error pages). Prove a check looked: it must find a known break.
 
 - Control room sign: `probe-sign.js` (2026-11-24: his first contact is the dead K, then the R, never the sign's end; the drop starts after both, with his hand pulling back; 1280 and 500).
 - Work screenshots: `npm run shots` (`scripts/shots.mjs`): builds, opens each bakery demo at Thursday 10:30 Irish time with the CuSS bar and notes hidden, writes AVIF + WebP at 1280 and 640 to `src/assets/img/work/`; needs ffmpeg. Rerun when a demo changes.

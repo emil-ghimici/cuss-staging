@@ -11,11 +11,11 @@
 {%- endmacro %}
 {%- macro workCard(w, hl) %}
 {%- set tag = 'a' if w.href else 'article' %}
-<{{ tag }} class="card work{% if not w.href %} static{% endif %} bv-lg{% if w.placeholder %} placeholder{% endif %}"{% if w.href %} href="{{ w.href }}"{% endif %}>
+<{{ tag }} class="card work{% if not w.href %} static{% endif %} bv-lg"{% if w.href %} href="{{ w.href }}"{% endif %}>
   <div class="bezel bv-md"><div class="shot">
     {%- if w.img %}{% if w.themed %}{{ pic(w, 'dark') }}{{ pic(w, 'light') }}{% else %}{{ pic(w, '') }}{% endif %}
     {%- else %}<svg viewBox="0 0 300 170" preserveAspectRatio="none" aria-hidden="true" focusable="false">{{ w.shot | safe }}</svg>{% endif %}
   </div></div>
-  <span class="mono tag">{{ w.kind }}</span><{{ hl }} class="h4">{{ w.title }}</{{ hl }}><p>{{ w.d }}</p>
+  <span class="mono tag">{{ w.kind }}</span>{% if w.status %}<p class="mono status">{{ w.status }}</p>{% endif %}<{{ hl }} class="h4">{{ w.title }}</{{ hl }}><p>{{ w.d }}</p>
 </{{ tag }}>
 {%- endmacro %}

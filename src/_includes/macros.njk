@@ -36,7 +36,7 @@
       <fieldset><legend>What do you need?</legend>
         <div class="chips">
           {%- for c in chips %}
-          <label class="chip bv-sm"><input type="checkbox" name="need" value="{{ c.label }}" data-phrase="{{ c.phrase }}"{% if c.unsure %} data-unsure{% endif %}{% if c.label == ticked %} checked{% endif %}><span class="box bv-sm">{% icon "check" %}</span>{{ c.label }}</label>
+          <label class="chip bv-sm"><input type="checkbox" name="need" value="{{ c.label }}" data-phrase="{{ c.phrase }}"{% if c.was %} data-was="{{ c.was }}"{% endif %}{% if c.unsure %} data-unsure{% endif %}{% if c.label == ticked %} checked{% endif %}><span class="box bv-sm">{% icon "check" %}</span>{{ c.label }}</label>
           {%- endfor %}
         </div>
       </fieldset>
@@ -49,16 +49,16 @@
 <span class="k">Subject:</span> {{ mail.subject }}
 
 {{ mail.body }}</pre><span class="label">Your email, ready to send</span></div>
-    <div class="send-row"><a class="btn btn-contact bv-md" data-send href="{{ mail.href }}">{% icon "mail" %}Open email to send</a></div>
+    {#- Both actions on the preview sit right under it (2026-12-02): half each where both labels fit on one line,
+        otherwise stacked. "Copy the message" says the result in its own label, so nothing below it moves. #}
+    <div class="send-row"><a class="btn btn-contact bv-md" data-send href="{{ mail.href }}">{% icon "mail" %}Open email to send</a><button class="btn btn-hdr bv-md js-only" type="button" data-copy="message" aria-live="polite">{% icon "copy" %}<span data-copy-lbl>Copy the message</span></button></div>
     {%- if site.assistantLive %}
     {#- The off-duty line swaps in when CREW's status file says so (site.js). The hidden copy holds the longest
         off-duty line, so the paragraph keeps its height at every width whichever line shows. #}
     <p class="assist" data-crew-status="{{ site.crewStatusUrl }}"><span data-crew-line>Our assistant, CREW, usually replies within minutes with a few first questions. A person follows up within two working days.</span><span class="assist-size" aria-hidden="true">Our assistant, CREW, is off email duty till 1 September. A person is handling emails for now and follows up within two working days.</span></p>
     {%- endif %}
-    <div class="copy-list">
-      <div class="copy-row">No email app? Write to <strong>{{ to }}</strong><button class="ibtn bv-md js-only" type="button" data-copy="address" aria-label="Copy the address" title="Copy the address">{% icon "copy" %}</button><span class="done" data-copied="address" aria-live="polite"></span></div>
-      <div class="copy-row js-only"><button class="btn btn-hdr bv-md" type="button" data-copy="message">{% icon "copy" %}Copy the message</button><span class="done" data-copied="message" aria-live="polite"></span></div>
-    </div>
+    {#- The lead-in sits above; the address and its copy button are one unit that never breaks (2026-12-02) #}
+    <div class="copy-row"><p>No email app? Write to:</p><p class="addr-copy"><strong>{{ to }}</strong><button class="ibtn bv-md js-only" type="button" data-copy="address" aria-label="Copy the address" title="Copy the address">{% icon "copy" %}</button><span class="done" data-copied="address" aria-live="polite"></span></p></div>
     <p class="fineprint">{{ site.promise }}</p>
     {%- if full %}
     {#- The number is a real button (48 px, 2026-11-27), still below the email: never the first way to reach us. #}

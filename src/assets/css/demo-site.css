@@ -45,8 +45,8 @@
 .htable tr.today th{font-weight:700}
 /* The map is the Directions button (2026-11-24): it fills the rest of its column, so it ends level with the hours */
 .mapbtn{position:relative;display:block;flex:1 1 auto;min-height:220px;width:100%;padding:0;border:3px solid var(--bk-btn);border-radius:14px;overflow:hidden;background:#efe1c6;cursor:pointer}
-.mapbtn:hover{border-color:var(--bk-crust)}
-.mapbtn:hover .maplbl{background:var(--bk-crust)}
+@media (hover:hover){.mapbtn:hover{border-color:var(--bk-crust)}}
+@media (hover:hover){.mapbtn:hover .maplbl{background:var(--bk-crust)}}
 .map{position:absolute;inset:0;width:100%;height:100%}
 .maplbl{position:absolute;right:10px;bottom:10px;min-height:40px;display:inline-flex;align-items:center;padding:6px 14px;border-radius:10px;background:var(--bk-btn);color:var(--bk-on-btn);font:700 16px/1.2 var(--font-sans)}
 @media (max-width:860px){.mapbtn{flex:none;aspect-ratio:400/260;min-height:0}}
@@ -76,7 +76,7 @@
 .week7{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
 .dayb{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:64px;padding:6px 2px;border:2px solid var(--bk-btn);border-radius:10px;background:var(--bk-surface);color:var(--bk-ink);font:700 16px/1.15 var(--font-sans);cursor:pointer;text-align:center}
 .dayb small{font:400 14px/1.2 var(--font-sans)}
-.dayb:hover{background:var(--bk-sunk)}
+@media (hover:hover){.dayb:hover{background:var(--bk-sunk)}}
 .dayb[aria-pressed="true"]{background:var(--bk-btn);color:var(--bk-on-btn)}
 .dayb[aria-disabled="true"]{border-style:dashed;border-color:var(--bk-edge);background:var(--bk-sunk);color:var(--bk-muted);cursor:help}
 .dayb .wd-s{display:none}

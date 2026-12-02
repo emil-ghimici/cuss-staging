@@ -9,7 +9,7 @@
 .src{font-size:14px;color:var(--bk-muted);margin:6px 0 0}
 .bk-dashboard .b,.bk-roster .b{background:var(--bk-surface)}
 .bk-dashboard .b.fill,.bk-roster .b.fill{background:var(--bk-btn);color:var(--bk-on-btn)}
-.bk-dashboard .b:hover,.bk-roster .b:hover{border-color:var(--bk-crust)}
+@media (hover:hover){.bk-dashboard .b:hover,.bk-roster .b:hover{border-color:var(--bk-crust)}}
 .rows{list-style:none;margin:0 0 var(--space-3);padding:0}
 .r{display:grid;grid-template-columns:1fr auto;gap:6px var(--space-3);align-items:center;padding:12px 14px;background:var(--bk-surface);border:1px solid var(--bk-line);border-radius:10px;margin-bottom:8px}
 .r p{margin:0}

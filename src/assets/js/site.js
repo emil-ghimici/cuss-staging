@@ -155,7 +155,7 @@
   try { need = new URLSearchParams(location.search).get('need'); } catch (e) {}
   $$('[data-compose]').forEach(function (f) {
     var grid = f.closest('.contact-grid'), to = f.getAttribute('data-to');
-    var asked = need && $$('input[name="need"]', f).filter(function (i) { return i.value === need; })[0];
+    var asked = need && $$('input[name="need"]', f).filter(function (i) { return i.value === need || i.getAttribute('data-was') === need; })[0];
     if (asked) { $$('input[name="need"]', f).forEach(function (i) { i.checked = i === asked; }); }
     var out = $('[data-preview]', grid), send = $('[data-send]', grid), text = '';
     function upd() {
@@ -172,15 +172,19 @@
       out.innerHTML = '<span class="k">To:</span> ' + esc(to) + '\n<span class="k">Subject:</span> ' + esc(subj) + '\n\n' + esc(body) + (reduced ? '' : '<span class="cursor"></span>');
       send.href = 'mailto:' + to + '?subject=' + encodeURIComponent(subj) + '&body=' + encodeURIComponent(body);
     }
-    f.addEventListener('input', upd);
-    f.addEventListener('change', upd);
+    // "Copy the message" says the result in its own label until the message changes (2026-12-02), so nothing moves
+    var msgLbl = $('[data-copy-lbl]', grid);
+    function changed() { upd(); if (msgLbl) msgLbl.textContent = 'Copy the message'; }
+    f.addEventListener('input', changed);
+    f.addEventListener('change', changed);
     upd();
     $$('[data-copy]', grid).forEach(function (b) {
       var what = b.getAttribute('data-copy'), done = $('[data-copied="' + what + '"]', grid);
+      var say = function (t) { if (what === 'message' && msgLbl) msgLbl.textContent = t; else if (done) done.textContent = t; };
       b.addEventListener('click', function () {
         copyText(what === 'address' ? to : text).then(function () {
-          done.textContent = what === 'address' ? 'Address copied' : 'Message copied';
-        }, function () { done.textContent = 'Couldn’t copy. Select the text instead.'; });
+          say(what === 'address' ? 'Address copied' : 'Message copied');
+        }, function () { say(what === 'address' ? 'Couldn’t copy. Select the text instead.' : 'Couldn’t copy. Select it above.'); });
       });
     });
   });
