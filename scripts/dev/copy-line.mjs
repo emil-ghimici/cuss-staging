@@ -5,6 +5,8 @@
 //   node scripts/dev/copy-line.mjs <base-url> <path>...        (exit 1 when anything fails; MSYS_NO_PATHCONV=1 in Git Bash)
 // It proves it looked: each run plants one break of each kind on the first page and must catch both, and it must
 // find at least one copy button on a page that has the contact block.
+//  - values stacked one under another (the footer's email and phone): their copy buttons share one left edge
+//    (2026-12-03; its planted break is a 24 px shift of the second button, and the site as it was, 6dd468d, fails).
 // Allowed on purpose: the bakery website demo's "Copy" (its 32-character address can't share a line with a 48 px
 // button at 360 px; "Email us | Copy" is a labelled pair right under the address).
 import { spawn } from 'node:child_process';
@@ -24,10 +26,18 @@ function probe(plant) {
     const u = document.querySelector('.addr-copy .unit'), s = u && u.querySelector('strong');
     if (s) { u.style.display = 'flex'; u.style.flexWrap = 'wrap'; s.style.width = '100%'; }
     const m = document.querySelector('[data-copy="message"]'); const row = document.querySelector('.copy-row'); if (m && row) row.after(m);
-    const li = document.querySelector('.ftr [data-copy-value]'); if (li) { li.parentElement.style.flexWrap = 'wrap'; li.previousElementSibling.style.width = '100%'; }
+    const li = document.querySelector('.ftr [data-copy-value]'); if (li) { li.parentElement.style.display = 'block'; li.previousElementSibling.style.display = 'block'; } // block layout: works for flex and grid rows alike
     const ld = document.querySelector('.addr-copy .lead-in'); if (ld) ld.style.flexBasis = '100%';
+    const sb = document.querySelectorAll('.ftr .ftr-copy [data-copy-value]')[1]; if (sb) sb.style.marginLeft = '24px';
   }
   const out = []; let seen = 0;
+  // Values stacked one under another have their copy buttons in one column (2026-12-03): the footer's email and phone
+  document.querySelectorAll('.ftr ul').forEach((ul) => {
+    const bs = [...ul.querySelectorAll('[data-copy-value]')].filter((b) => b.getBoundingClientRect().width);
+    if (bs.length < 2) return;
+    const lefts = bs.map((b) => Math.round(b.getBoundingClientRect().left));
+    if (Math.max(...lefts) - Math.min(...lefts) > 1) out.push(`stacked copy buttons not in one column (left edges ${lefts.join(', ')} px)`);
+  });
   // The lead-in shares the address's line wherever the three fit (2026-12-03); it moves above only when they don't
   document.querySelectorAll('.addr-copy').forEach((p) => {
     const ld = p.querySelector('.lead-in'), un = p.querySelector('.unit'); if (!ld || !un || !un.getBoundingClientRect().width) return;
@@ -56,7 +66,7 @@ function probe(plant) {
   });
   return { seen, out };
 }
-let fails = 0, plantedOk = true, sawAny = false, leadCaught = false, ftrCaught = false;
+let fails = 0, plantedOk = true, sawAny = false, leadCaught = false, ftrCaught = false, stackCaught = false;
 for (const width of [360, 375, 768, 1024, 1280, 1440, 1920]) {
   await send('Emulation.setDeviceMetricsOverride', { width, height: 900, deviceScaleFactor: 1, mobile: width < 768 });
   for (const [k, p] of paths.entries()) {
@@ -70,11 +80,13 @@ for (const width of [360, 375, 768, 1024, 1280, 1440, 1920]) {
       if (pl.out.length < 2) { plantedOk = false; console.log('   PLANTED BREAKS NOT CAUGHT:', pl.out); }
       if (pl.out.some((t) => t.includes("sits above"))) leadCaught = true;
       if (pl.out.some((t) => t.includes("phone number") || t.includes("Copy the email"))) ftrCaught = true;
+      if (pl.out.some((t) => t.includes('one column'))) stackCaught = true;
     }
   }
 }
 if (!plantedOk) { console.log('The check missed a planted break: it is not looking.'); fails++; }
 if (!leadCaught) { console.log("The planted lead-in break was never caught at any width: the lead-in check is not looking."); fails++; }
 if (!ftrCaught) { console.log("The planted footer break was never caught: the footer is not being checked."); fails++; }
+if (!stackCaught) { console.log("The planted column break in the footer was never caught: the column check is not looking."); fails++; }
 if (!sawAny) { console.log('No copy button found on any page: the check is not looking.'); fails++; }
 ws.close(); chrome.kill(); process.exit(fails ? 1 : 0);

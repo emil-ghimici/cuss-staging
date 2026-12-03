@@ -2,8 +2,8 @@
     screen. CREW lands on the pavement, opens the shutter, checks the six old screens, pulls the shutter down, works
     behind it (sparks, welding light), and it lifts on one big screen running the order through, tables and chairs
     in the freed space. The visitor confirms the last step. Without JavaScript (and with reduced motion) the shop
-    shows open on the old screens. Set `roomKeys` to show only some screens (service pages), `shopChip` for the
-    Contact chip the closing button ticks. The street, shutter, sparks and CREW are decoration; the screens' text,
+    shows open on the old screens. Set `roomKeys` to show only some screens (service pages), `roomCaption` for a
+    caption that counts only those, `shopChip` for the Contact chip the closing button ticks. The street, shutter, sparks and CREW are decoration; the screens' text,
     the caption and the buttons are real. -#}
 {%- set keys = roomKeys or ['inbox', 'sheet', 'inv', 'del', 'bank', 'dash'] %}
 <div class="shop n{{ keys.length }}{% if roomKeys %} mini{% endif %}" data-shop data-keys="{{ keys | join(' ') }}">
@@ -64,7 +64,7 @@
     <div class="crew shop-crew" aria-hidden="true"></div>{#- his drawing is copied in by room.js: he only appears with it #}
   </div>
   <div class="shop-strip">
-    <p class="caption" aria-live="polite">{{ room.caption }}</p>
+    <p class="caption" aria-live="polite">{{ roomCaption or room.caption }}</p>
     <div class="acts" hidden>
       <button class="btn bv-md" data-act="skip" type="button" hidden>Skip ahead</button>
       <button class="btn bv-md" data-act="finish" type="button" hidden>Show the finished shop</button>

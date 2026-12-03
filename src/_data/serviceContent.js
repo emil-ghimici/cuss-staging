@@ -1,5 +1,5 @@
 // Service page content (design spec section 13), keyed by the slug in services.js.
-// COPY STATUS: Automation carries the design chat's draft copy from the agreed mock-up. The other five were drafted and
+// COPY STATUS: Automation carries the design chat's copy from the agreed mock-up, reviewed with the user on 2026-12-03. The other five were drafted and
 // agreed with the user on 2026-11-18 (our proposals; business facts from the user's answers that day). Any field left
 // out still renders as a clearly marked placeholder (dashed amber outline, "Copy to come") and is left out of the
 // FAQPage structured data. Don't fill fields by guessing.
@@ -12,7 +12,6 @@
 // bandTip: CREW's band tip line (README section 7, approved 2026-11-17).
 export default {
   automation: {
-    draft: true,
     h1: 'Automation for small businesses in Ireland',
     lead: 'We connect the tools you already use so orders, invoices and reminders move on their own. You stay in charge of the important steps.',
     bandTip: 'Let the boring bits run themselves.',
@@ -24,7 +23,7 @@ export default {
       'Orders, invoices and payments that move between your tools on their own',
       'Checkpoints where a person confirms before anything important goes out',
       'Reminders and follow-ups that happen on time, every time',
-      'Works with what you already use: email, Excel, Xero, Sage, Microsoft 365',
+      'Works with what you already use, where it allows a connection: email, Excel, Microsoft 365, Xero, Sage',
     ],
     whoLead: 'Any business where the same information gets typed more than once. For example:',
     who: [
@@ -36,9 +35,9 @@ export default {
     room: ['inbox', 'sheet', 'inv', 'del', 'bank', 'dash'],
     steps: [
       { t: 'Free first call', d: 'You walk us through the task as it’s done today: who types what, where, and how often.' },
-      { t: 'We map it and quote', d: 'A short written plan: what gets automated, where a person still confirms, where the data is kept, and the price.' },
+      { t: 'We map it and quote', d: 'A short written plan: what gets automated, where a person still confirms, where the data is kept, how support works, and the price.' },
       { t: 'First automation running', d: 'We start with the step that wastes the most time, so you feel the difference early.' },
-      { t: 'Connect the rest', d: 'Step by step, the other tools are linked up, tested with your real (copied) data.' },
+      { t: 'Connect the rest', d: 'Step by step, the other tools are linked up, each tested on sample data, then checked with you on the real thing before it goes live.' },
       { t: 'Looked after', d: 'We keep an eye on it. If a supplier changes a format, we adjust it.' },
     ],
     faqH: 'Questions about automation',
@@ -55,21 +54,21 @@ export default {
   'custom-software': {
     h1: 'Custom web apps & internal tools for small businesses in Ireland',
     seoTitle: 'Custom web apps & internal tools for Irish businesses',
-    lead: 'We build simple web apps around the way your business already works: one place for the jobs now spread across spreadsheets, email and paper. Your team uses it in a browser, on a computer or a phone.',
+    lead: 'We build simple web apps around the way your business already works: one place for the jobs now spread across spreadsheets, email and paper. Your team uses it in a browser, on a computer, tablet or phone.',
     seoDescription: 'Simple web apps built around how your business works: one place for the jobs spread across spreadsheets, email and paper. From Athlone, across Ireland.',
     bandTip: 'Built around how you already work.',
     what: [
       'Many small businesses run on a spreadsheet that started small and grew: one tab for orders, one for stock, a few columns only one person understands. It works until two people edit it at once, or someone is off and nobody knows where things stand.',
-      'A custom web app gives that work a proper home. Everyone sees the same up-to-date information, each person gets the screens they need, and the steps you always follow are built in, so nothing gets skipped. When your business changes, the app changes with it.',
+      'A custom web app gives that work a proper home. Everyone sees the same up-to-date information, each person gets the screens they need, and the steps you always follow are built in, so nothing gets skipped. When your business changes, the app can change with it.',
     ],
     get: [
       'One app for the jobs now spread across spreadsheets, email and paper',
       'Screens for each role, so everyone sees what they need and nothing else',
       'Your usual steps built in, with a person approving the important ones',
       'Works in the browser on a computer, tablet or phone, with nothing to install',
-      'Connected to the tools you keep, like email, Excel or your accounts package',
+      'Connected to the tools you keep, where they allow a connection, like email, Excel or your accounts package',
     ],
-    whoLead: 'Any business that has outgrown its spreadsheet. For example:',
+    whoLead: 'Any business that has outgrown its spreadsheet, whiteboard or group chat. For example:',
     who: [
       { t: 'A trades business booking jobs on a whiteboard', d: 'Jobs, crews and materials in one place, visible from the van.' },
       { t: 'A wholesaler tracking orders across three spreadsheets', d: 'One order list everyone works from, with stock updated as it goes.' },
@@ -77,9 +76,11 @@ export default {
     ],
     exampleLead: 'A small bakery (fictional) takes wholesale orders by email. Here is the same order, before and after it has one app to live in.',
     room: ['inbox', 'sheet', 'inv', 'dash'],
+    // Without the delivery screen, three typed copies are in view: the email, the spreadsheet and the invoice.
+    roomCaption: 'Typed three times. One typo away from a wrong invoice.',
     steps: [
       { t: 'Free first call', d: 'You show us how the work is done today: the spreadsheets, the forms, who does what.' },
-      { t: 'We map it and quote', d: 'A short written plan: the screens, who uses each one, what gets built first, where the data is kept, and the price.' },
+      { t: 'We map it and quote', d: 'A short written plan: the screens, who uses each one, what gets built first, where the data is kept, how support works, and the price.' },
       { t: 'Built in stages', d: 'We build the screen you’ll use most first and put it in your hands early, then add the rest a piece at a time.' },
       { t: 'Your data moved across', d: 'What’s in your spreadsheets comes over, checked with you, so nobody starts from a blank screen.' },
       { t: 'Looked after', d: 'We keep it running and make the changes your business needs as it grows.' },
@@ -90,7 +91,7 @@ export default {
       { q: 'Can my team use it on their phones?', a: 'Yes. It runs in the browser on computers, tablets and phones, with nothing to install. If you need an app in the app stores, we bring in a partner team and stay your one point of contact.' },
       { q: 'What happens to our spreadsheets?', a: 'We move the data into the app and check it with you. You can still export to Excel whenever you need to.' },
       { q: 'How long does it take?', a: 'You get the first part early and the rest follows in stages. The written quote sets out what comes when.' },
-      { q: 'Who owns the app, and where does it run?', a: 'You do. Where it runs depends on what the app needs: a cloud service in the EU, or your own computers if that suits better. The written plan recommends one and says why, before anything is built. In the EU wherever we can. If the service we propose for the job keeps data outside the EU (a shop platform, for example), the written plan says so before you decide: where the data goes, why, and the legal safeguard.' },
+      { q: 'Who owns the app, and where does it run?', a: 'You do. Where it runs depends on what the app needs: a cloud service, or your own computers if that suits better. The written plan recommends one and says why, before anything is built. In the EU wherever we can. If the service we propose for the job keeps data outside the EU (a shop platform, for example), the written plan says so before you decide: where the data goes, why, and the legal safeguard.' },
       { q: 'How much does it cost?', a: 'It depends on what the app needs to do. The first call is free and you get a written quote before any work starts.' },
     ],
     side: { t: 'Outgrown your spreadsheet?', d: 'Show us how it works today. The first call is free.' },
@@ -98,8 +99,8 @@ export default {
   },
   dashboards: {
     h1: 'Dashboards & reports for small businesses in Ireland',
-    lead: 'We bring the numbers scattered across your till, spreadsheets and accounts into one page that’s always up to date. You see how the business is doing without building the report yourself.',
-    seoDescription: 'Your till, spreadsheets and accounts on one page that is always up to date. Dashboards for small businesses, from Athlone across Ireland. Free first call.',
+    lead: 'We bring the numbers scattered across your till, spreadsheets and accounts into one page that updates on its own. You see how the business is doing without building the report yourself.',
+    seoDescription: 'Your till, spreadsheets and accounts on one page that updates on its own. Dashboards for small businesses, from Athlone across Ireland. Free first call.',
     bandTip: 'Every number in one place. No digging.',
     what: [
       'Most owners can find any number they need, eventually. Sales are in the till system, costs in the accounts package, orders in a spreadsheet, and the weekly report is whatever someone had time to put together on a Sunday night.',
@@ -107,9 +108,9 @@ export default {
     ],
     get: [
       'One page with the numbers that matter, updated on its own',
-      'Figures pulled from the tools you already use: till, accounts, spreadsheets',
+      'Figures pulled from the tools you already use, where they allow a connection: till, accounts, spreadsheets',
       'A flag when something needs a look, like an unpaid invoice or low stock',
-      'On a computer or a phone, shared only with the people you choose',
+      'On a computer, tablet or phone, shared only with the people you choose',
       'Everything still exportable to Excel or PDF',
     ],
     whoLead: 'Any business where the weekly figures take an evening to put together. For example:',
@@ -121,7 +122,7 @@ export default {
     story: 'A small wholesaler (fictional) ends every week with an evening in a spreadsheet: copying sales from the till, costs from the accounts package, and asking around for the figures that are missing. By the time the report is done, it’s out of date. With a dashboard, the same figures gather themselves overnight, and Monday starts with one page that shows the week.',
     steps: [
       { t: 'Free first call', d: 'Tell us which numbers you look for, and where you find them today.' },
-      { t: 'We map it and quote', d: 'A short written plan: the figures, where each one comes from, who sees what, where the data is kept, and the price.' },
+      { t: 'We map it and quote', d: 'A short written plan: the figures, where each one comes from, who sees what, where the data is kept, how support works, and the price.' },
       { t: 'The first page goes live', d: 'We start with the figures you check most, so the page earns its keep from the first stage.' },
       { t: 'Add the rest', d: 'More sources and views, one at a time, each checked against your own figures.' },
       { t: 'Looked after', d: 'We keep the figures flowing. If a tool you use changes, we adjust it.' },
@@ -132,7 +133,7 @@ export default {
       { q: 'How up to date are the numbers?', a: 'As fresh as the sources allow: some update every few minutes, some once a night. The written plan says which is which.' },
       { q: 'Can my accountant see it too?', a: 'Yes, if you want them to. You choose who sees what, and you can still export the figures to Excel or PDF.' },
       { q: 'What if a number looks wrong?', a: 'Each figure shows where it came from, so you can check it against the source. Before we hand it over, we check the totals with you.' },
-      { q: 'Where is my data kept?', a: 'Often where it already lives, or in a cloud service in the EU: whatever suits the job. The written plan says where, before anything is set up. In the EU wherever we can. If the service we propose for the job keeps data outside the EU (a shop platform, for example), the written plan says so before you decide: where the data goes, why, and the legal safeguard.' },
+      { q: 'Where is my data kept?', a: 'Often where it already lives, or in a cloud service: whatever suits the job. The written plan says where, before anything is set up. In the EU wherever we can. If the service we propose for the job keeps data outside the EU (a shop platform, for example), the written plan says so before you decide: where the data goes, why, and the legal safeguard.' },
       { q: 'How much does it cost?', a: 'It depends on how many places the figures come from. The first call is free and you get a written quote before any work starts.' },
     ],
     side: { t: 'Spending your Sundays on spreadsheets?', d: 'Tell us which numbers you need. The first call is free.' },
@@ -168,7 +169,7 @@ export default {
     story: 'A small hardware shop (fictional) has a website built years ago. It takes eight seconds to load on a phone, still shows its opening hours from 2019, and the phone number is a picture you can’t tap. People searching for a hardware shop nearby give up and go elsewhere. The new site loads in under a second, puts Call and Directions at the top and shows today’s hours, so the people who find it are the people who call.',
     steps: [
       { t: 'Free first call', d: 'Tell us who your customers are and what they ask before they buy.' },
-      { t: 'We map it and quote', d: 'A short written plan: the pages, what each one says, how people will find you, where it’s hosted, and the price.' },
+      { t: 'We map it and quote', d: 'A short written plan: the pages, what each one says, how people will find you, where it’s hosted, how support works, and the price.' },
       { t: 'A first version to try', d: 'You try it on your own phone early, and we change it until it’s right.' },
       { t: 'Live and found', d: 'We put it online, connect your domain, set up the basics search engines look for, and set up your Google Business Profile, so you show up on Google Maps and in local searches.' },
       { t: 'Looked after', d: 'We keep it fast and secure, and make changes when your business changes.' },
@@ -191,7 +192,7 @@ export default {
   },
   'cloud-it-consulting': {
     h1: 'Cloud & IT consulting for small businesses in Ireland',
-    lead: 'We sort out the IT behind a small business: email, accounts, backups, sign-ins and the cloud services you pay for. Set up properly once, explained in plain words, and looked after.',
+    lead: 'We sort out the IT behind a small business: email, staff accounts, backups, sign-ins and the cloud services you pay for. Set up properly once, explained in plain words, and looked after.',
     seoDescription: 'Email, backups, sign-ins and cloud services for small businesses in Ireland, set up properly once and explained in plain words. Free first call.',
     bandTip: 'Keeping everything up and pointed the right way.',
     what: [
@@ -214,7 +215,7 @@ export default {
     story: 'A small accountancy office (fictional) runs on a shared email login, an old PC in the back room and passwords on a sticky note. The last backup ran 214 days ago, and nobody noticed. After the work, each person has their own account with two-step sign-in, files live in the cloud with nightly backups in the EU, and the sticky note is gone.',
     steps: [
       { t: 'Free first call', d: 'Tell us what you use, what worries you, and what you pay for.' },
-      { t: 'We map it and quote', d: 'A short written plan: what we’ll check, what we’d change first, where the data will be kept, and the price.' },
+      { t: 'We map it and quote', d: 'A short written plan: what we’ll check, what we’d change first, where the data will be kept, how support works, and the price.' },
       { t: 'The risky things first', d: 'Backups, sign-ins and shared passwords come first, because they hurt most when they go wrong.' },
       { t: 'Move and tidy', d: 'Files, email and subscriptions moved or trimmed step by step, while work carries on.' },
       { t: 'Looked after', d: 'We keep an eye on backups, updates and sign-ins, on a monthly plan or simply when you need us.' },
@@ -230,8 +231,8 @@ export default {
     ],
     side: { t: 'Not sure what you’re paying for?', d: 'Tell us what you use today. The first call is free.' },
     screens: {
-      before: { label: 'Before', text: '<span class="dim">BACKUPS</span>\nLast run: <span class="amb">214 days ago</span>\nPasswords: on a sticky note\nEmail: shared login' },
-      after: { label: 'After', text: '<span class="dim">BACKUPS</span>\nNightly, EU  <span class="hz">✓</span>\nSign-in: two-step  <span class="hz">✓</span>\nEmail: one account each <span class="hz">✓</span>' },
+      before: { label: 'Before', text: '<span class="dim">IT CHECK</span>\nLast run: <span class="amb">214 days ago</span>\nPasswords: on a sticky note\nEmail: shared login' },
+      after: { label: 'After', text: '<span class="dim">IT CHECK</span>\nNightly, EU  <span class="hz">✓</span>\nSign-in: two-step  <span class="hz">✓</span>\nEmail: one account each <span class="hz">✓</span>' },
     },
     related: ['websites', 'custom-software', 'automation'],
   },
@@ -246,7 +247,7 @@ export default {
     ],
     get: [
       'One clear job handed to AI, chosen for the time it saves',
-      'Drafts and suggestions a person approves, so nothing goes out unchecked',
+      'Drafts a person approves before anything goes out, unless you choose otherwise (our own assistant, CREW, sends its first replies itself)',
       'Invoices and forms read and filed, with anything unusual flagged for you',
       'Running costs set out in the quote, so there are no surprises later',
       'Partners for the bigger data work, with us as your one point of contact',
@@ -260,8 +261,8 @@ export default {
     story: 'A small farm shop (fictional) gets around two hundred emails a week, and most ask the same few things: do you deliver to Moate, are you open on Sunday, can I order for Friday. Answering them takes an afternoon. With an assistant drafting replies from the shop’s own answers, most are ready after a quick look, and the few that need a person stand out at the top. Nothing goes out without someone reading it.',
     steps: [
       { t: 'Free first call', d: 'Tell us which job eats the most time, and show us a few real examples.' },
-      { t: 'We map it and quote', d: 'A short written plan: the job, what the AI does, where a person checks, where the data is kept, what it costs to run, and the price.' },
-      { t: 'A small trial', d: 'We try it on copies of your real examples first, so you see how well it does before you rely on it.' },
+      { t: 'We map it and quote', d: 'A short written plan: the job, what the AI does, where a person checks, where the data is kept, what it costs to run, how support works, and the price.' },
+      { t: 'A small trial', d: 'We try it first on made-up examples like yours, then with you on your real ones, in your own systems, so you see how well it does before you rely on it.' },
       { t: 'Into daily use', d: 'It goes live with a person approving its work, and we fine-tune it as you use it.' },
       { t: 'Looked after', d: 'We keep an eye on its quality and adjust it as your business changes.' },
     ],
