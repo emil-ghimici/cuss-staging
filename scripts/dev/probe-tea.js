@@ -5,6 +5,9 @@
 // off the top bar) while he rises; "Don’t tell the boss." before he's seated; on the crate but not facing the screen.
 // With window.CUT = 1 (prefix), the probe moves the pointer over the hero once he starts rising: he must let go and
 // be back on the ground within 1.5 s, the arm in, no seat.
+// First tea (2026-12-03): not before he has fixed the TV and two more things; the announcement with fewer fixes seen is
+// a rule break. It proves it looks: on the live site (the code before 2026-12-03) he announces tea after 3 s with
+// nothing fixed but the TV, and the probe must count that.
 // node scripts/dev/watch-crew.mjs "http://localhost:8091/#crew-tea-soon" 0 1280 "" probe-tea.js
 (async () => {
   const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -15,12 +18,17 @@
   const noCrate = !crate || crate.offsetParent === null || getComputedStyle(crate).display === 'none';   // phones: tea beside the telly
   const log = [], t0 = performance.now(); let breaks = 0, last = '', prevBottom = null, rising = false, saidAt = null, mugAt = null, walkAt = null, seatedAt = null, x0 = null, cutAt = null;
   const T = () => ((performance.now() - t0) / 1000).toFixed(2) + 's';
+  const sc0 = c.parentElement, tube = sc0.querySelector('[data-tube]'), spark = sc0.querySelector('[data-spark]'), sign = sc0.querySelector('[data-sign]'), lamp = sc0.querySelector('[data-lamp]');
+  const brokenNow = () => [!tube.classList.contains('fixed') && 'tube', spark.classList.contains('on') && 'junction', !/^rotate\(0/.test(sign.getAttribute('transform')) && 'sign',
+    (lamp.classList.contains('faulty') || lamp.classList.contains('dark')) && 'lamp', sc0.classList.contains('leak') && 'pipe'].filter(Boolean);
+  let fixesSeen = 0, prevBroken = brokenNow();
   const say = () => (bub && !bub.hidden ? bub.textContent.replace(/^CREW/, '') : '');
-  while (performance.now() - t0 < 30000) {
+  while (performance.now() - t0 < 120000) {
     await sleep(30);
+    const bn = brokenNow(); prevBroken.forEach((k) => { if (!bn.includes(k)) { fixesSeen++; log.push(T() + ' fixed: ' + k); } }); prevBroken = bn;
     const r = c.getBoundingClientRect(), bottom = r.bottom, txt = say(), mugOn = +getComputedStyle(mug).opacity > 0.5;
     if (x0 === null) x0 = r.left;
-    if (/kettle|telly can mind|Union rules/.test(txt) && saidAt === null) { saidAt = performance.now(); x0 = r.left; log.push(T() + ' announces: «' + txt + '»'); }
+    if (/kettle|telly can mind|Union rules/.test(txt) && saidAt === null) { saidAt = performance.now(); x0 = r.left; log.push(T() + ' announces: «' + txt + '»'); if (fixesSeen < 2) { breaks++; log.push('  <- BREAK: tea with ' + fixesSeen + ' fixes after the TV'); } }
     if (mugOn && mugAt === null) { mugAt = performance.now(); log.push(T() + ' mug in hand'); if (saidAt === null) { breaks++; log.push('  <- BREAK: mug before the announcement'); } }
     if (Math.abs(r.left - x0) > 3 && walkAt === null && saidAt !== null) { walkAt = performance.now(); log.push(T() + ' walks'); if (mugAt === null) { breaks++; log.push('  <- BREAK: walks before the mug'); } }
     const armOn = arm.classList.contains('on') && hand.classList.contains('out') && !c.classList.contains('sit');   // reaching out, not pulling back

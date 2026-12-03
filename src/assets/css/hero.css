@@ -2,6 +2,10 @@
    Inlined on the home page only. */
 /* Hero */
 @media (min-width: 1061px){.hero h1{min-height:5.5em}}
+/* Short windows (laptops, 2026-12-03): the H1 at 56 px takes one line less, so the buttons and the promise are in view
+   at 1366 × 768 and 1024 × 700; taller windows keep 64 px. The scene is untouched. */
+@media (min-width: 761px) and (max-height: 800px){.hero h1{font-size:min(var(--fs-hero),56px)}.hero .hero-copy{padding-top:0}}
+@media (min-width: 1061px) and (max-height: 800px){.hero h1{min-height:4.4em}}
 .hero{position:relative;overflow:hidden;background:var(--surface-0)}
 .hero-in{display:grid;grid-template-columns:6fr 7fr;gap:var(--space-6);align-items:center;min-height:720px;padding-top:var(--space-7);padding-bottom:var(--space-7)}
 .hero-copy{position:relative;z-index:2;align-self:start;padding-top:var(--space-5)}
@@ -60,28 +64,37 @@ html.still-os .motion-note{display:grid}
 }
 @media (min-width: 761px) and (max-width: 1060px){.hero .actions{grid-template-columns:1fr}}
 
-/* Street lamp (hero job): lit by default; its amber head flickers out (≤ 3 flickers) and goes dark with its pool.
-   Glow at night, solid amber by day (the --glow-* colours are transparent in Daylight). */
+/* Street lamp (hero job, 2026-12-03): faulty from the start; the script switches it off for 0.3–1.5 s, on for 2–8 s,
+   until he fits a new bulb. Glow at night, solid amber by day (the --glow-* colours are transparent in Daylight). */
 .lamp-head{fill:var(--surface-2);stroke:var(--ink-muted);stroke-width:2}
 .lamp-bulb{fill:var(--amber);filter:drop-shadow(0 0 8px var(--glow-amber))}
 .lamp-cone{fill:var(--glow-amber);opacity:.22}
 .lamp-pool{fill:var(--amber);opacity:.2}
-.lamp.failing .lamp-bulb,.lamp.failing .lamp-cone,.lamp.failing .lamp-pool{animation:lampfail 1.2s steps(1) 1 forwards}
-@keyframes lampfail{0%{opacity:1}15%{opacity:.1}30%{opacity:1}45%{opacity:.1}60%{opacity:1}75%,100%{opacity:0}}
 .lamp.dark .lamp-bulb{fill:var(--divider);filter:none}
 .lamp.dark .lamp-cone,.lamp.dark .lamp-pool{opacity:0}
 
-/* Dripping pipe (hero job): along the top, a leaky joint above the TV's right-hand side; drips land in a bucket on the set */
+/* Street sign: on phones the picture is cropped at both sides and the TV stands in front of the post, so the sign
+   hangs at half size, whole, between the crop and the TV (2026-12-03) */
+@media (max-width: 760px){.street .sign-pos{transform-origin:75px 270px;transform:translate(-2px,0) scale(.48)}}
+
+/* Dripping pipe (hero job): along the top, a leaky joint above the TV's right-hand side. Leaking from the start
+   (2026-12-03): a drop swells, falls every 5 s and vanishes at the bucket's rim; 3 droplets splash up above the rim
+   (the bucket is opaque, so nothing shows inside it) */
 .scene{--jx:394;--fall:100}
 .pipe{position:absolute;z-index:1;top:calc(14 * var(--u));left:calc(250 * var(--u));right:0;height:calc(10 * var(--u));background:var(--surface-2);border:2px solid var(--ink-muted);border-right:0}
 .pipe-joint{position:absolute;top:calc(-5 * var(--u));left:calc((var(--jx) - 250 - 9) * var(--u));width:calc(18 * var(--u));height:calc(16 * var(--u));background:var(--surface-1);border:2px solid var(--ink-muted);transition:transform .3s steps(2)}
 .drop{position:absolute;z-index:1;left:calc((var(--jx) - 3) * var(--u));top:calc(28 * var(--u));width:calc(6 * var(--u));height:calc(9 * var(--u));border-radius:50% 50% 50% 50% / 60% 60% 40% 40%;background:var(--signal);opacity:0}
 .tv .bucket{position:absolute;left:66%;bottom:100%;width:calc(30 * var(--u));height:calc(22 * var(--u));background:var(--surface-2);border:2px solid var(--ink-muted);border-top-width:3px;clip-path:polygon(0 0,100% 0,88% 100%,12% 100%)}
-.tv .bucket::after{content:"";position:absolute;left:15%;right:15%;top:12%;height:calc(4 * var(--u));border:1.5px solid var(--signal);border-radius:50%;opacity:0}
-.scene.leak .drop{animation:drip 1.5s linear infinite}
-.scene.leak .tv .bucket::after{animation:ripple 1.5s linear infinite}
-@keyframes drip{0%{opacity:1;transform:translateY(0) scale(.5)}10%{transform:translateY(0) scale(1)}34%{opacity:1;transform:translateY(calc(var(--fall) * var(--u)))}35%,100%{opacity:0;transform:translateY(calc(var(--fall) * var(--u)))}}
-@keyframes ripple{0%,34%{opacity:0;transform:scale(.3)}36%{opacity:.9;transform:scale(.4)}70%,100%{opacity:0;transform:scale(1.1)}}
-.scene.paused .drop,.scene.paused .tv .bucket::after,.scene.paused .lamp *{animation-play-state:paused}
+.tv .splash{position:absolute;left:66%;bottom:calc(100% + 22 * var(--u));width:calc(30 * var(--u));height:0;pointer-events:none}
+.tv .splash i{position:absolute;bottom:0;left:50%;width:calc(4 * var(--u));height:calc(4 * var(--u));margin-left:calc(-2 * var(--u));border-radius:50%;background:var(--signal);opacity:0}
+.scene.leak .drop{animation:drip 5s linear infinite}
+.scene.leak .tv .splash i{animation:splash-c 5s linear infinite}
+.scene.leak .tv .splash i:nth-child(1){animation-name:splash-l}
+.scene.leak .tv .splash i:nth-child(3){animation-name:splash-r}
+@keyframes drip{0%{opacity:1;transform:translateY(0) scale(.4)}20%{transform:translateY(0) scale(1)}28%{opacity:1;transform:translateY(calc(var(--fall) * var(--u)))}28.1%,100%{opacity:0;transform:translateY(calc(var(--fall) * var(--u)))}}
+@keyframes splash-l{0%,28%{opacity:0;transform:none}28.1%{opacity:1;transform:none}31%{opacity:1;transform:translate(calc(-7 * var(--u)),calc(-7 * var(--u)))}34%,100%{opacity:0;transform:translate(calc(-10 * var(--u)),calc(-2 * var(--u)))}}
+@keyframes splash-c{0%,28%{opacity:0;transform:none}28.1%{opacity:1;transform:none}31%{opacity:1;transform:translate(calc(1 * var(--u)),calc(-10 * var(--u)))}34%,100%{opacity:0;transform:translate(calc(1 * var(--u)),calc(-4 * var(--u)))}}
+@keyframes splash-r{0%,28%{opacity:0;transform:none}28.1%{opacity:1;transform:none}31%{opacity:1;transform:translate(calc(7 * var(--u)),calc(-6 * var(--u)))}34%,100%{opacity:0;transform:translate(calc(10 * var(--u)),calc(-1 * var(--u)))}}
+.scene.paused .drop,.scene.paused .tv .splash i{animation-play-state:paused}
 @media (max-width: 760px){.scene{--jx:415;--fall:74}}
-html.still .scene .drop,html.still .scene .tv .bucket::after{animation:none!important;opacity:0}
+html.still .scene .drop,html.still .scene .tv .splash i{animation:none!important;opacity:0}

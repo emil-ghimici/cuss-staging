@@ -141,6 +141,13 @@
 
   /* ---------- Contact: chips compose an email (mirrors src/_lib/compose.js) ---------- */
   function list(a) { return a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1]; }
+  // The email's body, written once (2026-12-03): the build reads this very function (src/_lib/compose.js) for the
+  // first frame and the no-script link. The sign-off is left out when the visitor's own text already ends with a
+  // thank-you ("Thanks!", "thank you", "Many thanks."), so it's never said twice.
+  function mailBody(ask, biz, more) {
+    var thanked = /\b(thanks|thank you|thanks a million|many thanks|cheers)\W*$/i.test(more);
+    return 'Hi CuSS,\n\n' + ask + '\n' + (biz ? 'Our business: ' + biz + '\n' : '') + (more ? '\n' + more + '\n' : '') + (thanked ? '' : '\nThanks!');
+  }
   function esc(s) { return s.replace(/[&<>]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]; }); }
   function copyText(t) {
     if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(t);
@@ -166,8 +173,7 @@
       var ask = wants.length
         ? 'We’d like to talk about ' + list(wants.map(function (i) { return i.getAttribute('data-phrase'); })) + '.' + (unsure ? ' We’re not sure yet exactly what we need.' : '')
         : 'We’re not sure yet what we need, and would like some advice.';
-      var biz = f.elements.biz.value.trim(), more = f.elements.more.value.trim();
-      var body = 'Hi CuSS,\n\n' + ask + '\n' + (biz ? 'Our business: ' + biz + '\n' : '') + (more ? '\n' + more + '\n' : '') + '\nThanks!';
+      var body = mailBody(ask, f.elements.biz.value.trim(), f.elements.more.value.trim());
       text = 'To: ' + to + '\nSubject: ' + subj + '\n\n' + body;
       out.innerHTML = '<span class="k">To:</span> ' + esc(to) + '\n<span class="k">Subject:</span> ' + esc(subj) + '\n\n' + esc(body) + (reduced ? '' : '<span class="cursor"></span>');
       send.href = 'mailto:' + to + '?subject=' + encodeURIComponent(subj) + '&body=' + encodeURIComponent(body);
@@ -179,13 +185,29 @@
     f.addEventListener('change', changed);
     upd();
     $$('[data-copy]', grid).forEach(function (b) {
-      var what = b.getAttribute('data-copy'), done = $('[data-copied="' + what + '"]', grid);
-      var say = function (t) { if (what === 'message' && msgLbl) msgLbl.textContent = t; else if (done) done.textContent = t; };
+      var what = b.getAttribute('data-copy'), done = $('[data-copied="' + what + '"]', grid), timer = 0;
+      // The address's result shows in the lead-in's place for 2.5 s (2026-12-03); it's short, so the line keeps its width
+      var say = function (t) {
+        if (what === 'message' && msgLbl) { msgLbl.textContent = t; return; }
+        if (!done) return;
+        done.textContent = t; done.parentNode.classList.add('copied');
+        clearTimeout(timer); timer = setTimeout(function () { done.parentNode.classList.remove('copied'); done.textContent = ''; }, 2500);
+      };
       b.addEventListener('click', function () {
         copyText(what === 'address' ? to : text).then(function () {
-          say(what === 'address' ? 'Address copied' : 'Message copied');
-        }, function () { say(what === 'address' ? 'Couldn’t copy. Select the text instead.' : 'Couldn’t copy. Select it above.'); });
+          say(what === 'address' ? 'Address copied ✓' : 'Message copied');
+        }, function () { say(what === 'address' ? 'Copy failed. Select it.' : 'Couldn’t copy. Select it above.'); });
       });
+    });
+  });
+
+  /* ---------- Copy buttons beside a value outside the contact block (the footer's email and phone, 2026-12-03):
+     "Copied ✓" for 2.5 s above the button, read out by screen readers ---------- */
+  $$('[data-copy-value]').forEach(function (b) {
+    var ok = b.nextElementSibling, timer = 0;
+    b.addEventListener('click', function () {
+      var say = function (t) { if (!ok) return; ok.textContent = t; clearTimeout(timer); timer = setTimeout(function () { ok.textContent = ''; }, 2500); };
+      copyText(b.getAttribute('data-copy-value')).then(function () { say('Copied ✓'); }, function () { say('Copy failed. Select it.'); });
     });
   });
 

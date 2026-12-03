@@ -13,7 +13,7 @@ export default [
     d: 'For a business we work with (name kept private): one system for orders, stock and invoicing, replacing a tangle of spreadsheets.',
     shot: '<rect x="0" y="0" width="60" height="170" style="fill:var(--screen-hi)"/><g style="fill:var(--phosphor)" opacity=".7"><rect x="10" y="14" width="40" height="6"/><rect x="10" y="34" width="30" height="5" opacity=".5"/><rect x="10" y="48" width="34" height="5" opacity=".5"/><rect x="10" y="62" width="26" height="5" opacity=".5"/></g><g style="fill:var(--phosphor)"><rect x="76" y="16" width="90" height="8"/><rect x="76" y="40" width="200" height="20" opacity=".18"/><rect x="76" y="66" width="200" height="20" opacity=".12"/><rect x="76" y="92" width="200" height="20" opacity=".18"/><rect x="76" y="118" width="200" height="20" opacity=".12"/></g><rect x="236" y="14" width="50" height="14" style="fill:var(--amber)" opacity=".8"/>' },
   { kind: 'Demo', title: 'The bakery’s website', href: '/work/demo-bakery-website/', home: 1,
-    d: 'A website demo for the same fictional bakery: menu, opening hours, wholesale orders and directions, each one tap away on a phone, and a small settings panel for the owner.',
+    d: 'A website demo for our fictional bakery: menu, opening hours, wholesale orders and directions, each one tap away on a phone, and a small settings panel for the owner.',
     img: 'bakery-website', themed: false,
     alt: 'The bakery’s demo website on a laptop and a phone: Fresh bread on Main Street from 7am, with Call us and Directions.' },
   { kind: 'Demo', title: 'The bakery’s week at a glance', href: '/work/demo-bakery-dashboard/', home: 3,
@@ -21,7 +21,7 @@ export default [
     img: 'bakery-dashboard', themed: true,
     alt: 'The bakery’s dashboard for the week: three things that need a look, then sales, orders, unpaid invoices and wages.' },
   { kind: 'Demo', title: 'The bakery’s roster', href: '/work/demo-bakery-roster/', home: 2,
-    d: 'A roster demo for the same fictional bakery: shifts that follow the orders, Irish working-time rules checked as you plan, and swaps from a phone.',
+    d: 'A roster demo for our fictional bakery: shifts that follow the orders, Irish working-time rules checked as you plan, and swaps from a phone.',
     img: 'bakery-roster', themed: true,
     alt: 'The bakery’s roster for the week, with Saturday’s 5am baking shift still empty.' },
 ];

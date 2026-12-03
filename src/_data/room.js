@@ -34,8 +34,8 @@ export default {
     {
       k: 'bank', label: 'Bank', sticky: 'check who paid??',
       html: '<p class="s-title">Statement</p><table class="s-rows">'
-        + '<tr><td>+186.00</td><td>CAFE ON MAIN</td></tr>'
-        + '<tr class="x"><td>+92.50</td><td>J MURPHY</td></tr>'
+        + '<tr><td>+198.60</td><td>SCHOOL CANTEEN</td></tr>'   // the dashboard's INV-0136 (bakery.js), 2026-12-03
+        + '<tr class="x"><td>+352.00</td><td>HOTEL ON SQUARE</td></tr>'   // INV-0134
         + '<tr><td class="amb">+410.00</td><td class="amb">?????</td></tr></table>',
     },
     {

@@ -63,7 +63,7 @@ export function ogSvg({ title, eyebrow }) {
   const titleSvg = lines.map((l, i) => textPath(f.display, l, size, 80, top + i * lh, C.ink, size * 0.01)).join('');
   return `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
 <rect width="1200" height="630" fill="${C.bg}"/>
-<path d="M0 520V420h90V360h80v100h60V330h120v190M820 520V380h90v-60h70v80h80V300h140v220" fill="none" stroke="${C.divider}" stroke-width="3"/>
+<path d="M0 520V410H200V520M0 410l12-16H188l12 16M60 394V376h18v18M140 394V376h18v18M200 520V440l40-28l40 28V520M820 520V380H960V520M820 380l12-16H948l12 16M860 364V346h18v18M920 364V346h18v18M990 520V330h44V520M990 330l22-110l22 110M1012 220v-18M1004 210h16M1060 520V360H1200M1060 360l12-16H1200M1120 344V326h18v18" fill="none" stroke="${C.divider}" stroke-width="3"/>
 <path d="M0 60Q300 160 620 70T1200 90" fill="none" stroke="${C.muted}" stroke-opacity=".35" stroke-width="3"/>
 <path d="M930 150h200" stroke="${C.signal}" stroke-width="6" stroke-linecap="round"/>
 <path d="M950 130v20M1110 130v20" stroke="${C.divider}" stroke-width="3"/>

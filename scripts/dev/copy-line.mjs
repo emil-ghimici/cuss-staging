@@ -21,10 +21,24 @@ await send('Page.enable');
 function probe(plant) {
   const ALLOW = ['.ws-mail'];
   if (plant) {
-    const s = document.querySelector('.addr-copy strong'); if (s) { s.style.display = 'block'; s.style.width = '100%'; }
+    const u = document.querySelector('.addr-copy .unit'), s = u && u.querySelector('strong');
+    if (s) { u.style.display = 'flex'; u.style.flexWrap = 'wrap'; s.style.width = '100%'; }
     const m = document.querySelector('[data-copy="message"]'); const row = document.querySelector('.copy-row'); if (m && row) row.after(m);
+    const li = document.querySelector('.ftr [data-copy-value]'); if (li) { li.parentElement.style.flexWrap = 'wrap'; li.previousElementSibling.style.width = '100%'; }
+    const ld = document.querySelector('.addr-copy .lead-in'); if (ld) ld.style.flexBasis = '100%';
   }
   const out = []; let seen = 0;
+  // The lead-in shares the address's line wherever the three fit (2026-12-03); it moves above only when they don't
+  document.querySelectorAll('.addr-copy').forEach((p) => {
+    const ld = p.querySelector('.lead-in'), un = p.querySelector('.unit'); if (!ld || !un || !un.getBoundingClientRect().width) return;
+    const lr = ld.getBoundingClientRect(), ur = un.getBoundingClientRect(), gap = parseFloat(getComputedStyle(p).columnGap) || 0;
+    // natural widths from the text itself, so a planted break (a stretched lead-in, a wrapped unit) can't hide the room
+    const tw = (el) => { const rg = document.createRange(); rg.selectNodeContents(el); return rg.getBoundingClientRect().width; };
+    const btn = un.querySelector('button'), st = un.querySelector('strong');
+    const fits = tw(ld.querySelector('[data-lead]') || ld) + gap + tw(st) + (btn ? btn.getBoundingClientRect().width + 8 : 0) <= p.clientWidth;
+    const mid = lr.top + lr.height / 2;
+    if (fits && (mid < ur.top || mid > ur.bottom)) out.push('"No email app? Write to:" sits above although the line holds all three');
+  });
   document.querySelectorAll('[data-copy]').forEach((b) => {
     const r = b.getBoundingClientRect(); if (!r.width) return;
     if (ALLOW.some((a) => b.closest(a))) return;
@@ -42,7 +56,7 @@ function probe(plant) {
   });
   return { seen, out };
 }
-let fails = 0, plantedOk = true, sawAny = false;
+let fails = 0, plantedOk = true, sawAny = false, leadCaught = false, ftrCaught = false;
 for (const width of [360, 375, 768, 1024, 1280, 1440, 1920]) {
   await send('Emulation.setDeviceMetricsOverride', { width, height: 900, deviceScaleFactor: 1, mobile: width < 768 });
   for (const [k, p] of paths.entries()) {
@@ -54,9 +68,13 @@ for (const width of [360, 375, 768, 1024, 1280, 1440, 1920]) {
     if (k === 0) {
       const pl = (await send('Runtime.evaluate', { expression: '(' + probe.toString() + ')(true)', returnByValue: true })).result.result.value;
       if (pl.out.length < 2) { plantedOk = false; console.log('   PLANTED BREAKS NOT CAUGHT:', pl.out); }
+      if (pl.out.some((t) => t.includes("sits above"))) leadCaught = true;
+      if (pl.out.some((t) => t.includes("phone number") || t.includes("Copy the email"))) ftrCaught = true;
     }
   }
 }
 if (!plantedOk) { console.log('The check missed a planted break: it is not looking.'); fails++; }
+if (!leadCaught) { console.log("The planted lead-in break was never caught at any width: the lead-in check is not looking."); fails++; }
+if (!ftrCaught) { console.log("The planted footer break was never caught: the footer is not being checked."); fails++; }
 if (!sawAny) { console.log('No copy button found on any page: the check is not looking.'); fails++; }
 ws.close(); chrome.kill(); process.exit(fails ? 1 : 0);

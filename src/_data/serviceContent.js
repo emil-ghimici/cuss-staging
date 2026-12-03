@@ -3,8 +3,9 @@
 // agreed with the user on 2026-11-18 (our proposals; business facts from the user's answers that day). Any field left
 // out still renders as a clearly marked placeholder (dashed amber outline, "Copy to come") and is left out of the
 // FAQPage structured data. Don't fill fields by guessing.
-// Hosting line, the same on every page (agreed 2026-11-18): Microsoft's Irish data centre, backed up in the
-// Netherlands; anything outside the EU only if absolutely necessary and the law allows.
+// Hosting line (reworded 2026-12-03, was "Microsoft's Irish data centre, backed up in the Netherlands"): where the data
+// is kept is in the written plan before anything is set up; in the EU, and outside it only if absolutely necessary and
+// the law allows. Not every build runs on one provider. The practice behind it: CuSS-project-rules.md, rules D1–D4.
 // story: the one-paragraph story beside the before/after screens (pages without the Control room).
 // H1s and titles follow the README pattern "<Service> for small businesses in Ireland".
 // bandTip: CREW's band tip line (README section 7, approved 2026-11-17).
@@ -45,7 +46,7 @@ export default {
       { q: 'Do I have to change the software I use?', a: 'Usually not. We connect the tools you already have where we can, and only suggest a change if it clearly saves you money or time.' },
       { q: 'What happens if something goes wrong?', a: 'Every automation logs what it did, stops and tells you when something looks unusual, and can be switched off with one click.' },
       { q: 'How much does it cost?', a: 'It depends on what’s being connected. The first call is free and you get a written quote before any work starts.' },
-      { q: 'Is my data safe?', a: 'Your data stays in Microsoft’s Irish data centre, backed up in the Netherlands. We’d only use a service outside the EU if absolutely necessary and the law allows. The automation gets only the access it needs, and we never sell or share your data.' },
+      { q: 'Is my data safe?', a: 'Where it’s kept is in the written plan before anything is built: in the EU, and outside it only if absolutely necessary and the law allows. The automation gets only the access it needs, and we never sell or share your data.' },
     ],
     side: { t: 'Got a task in mind?', d: 'Tell us how it’s done today. The first call is free.' },
     related: ['custom-software', 'dashboards', 'ai-data'],
@@ -88,7 +89,7 @@ export default {
       { q: 'Can my team use it on their phones?', a: 'Yes. It runs in the browser on computers, tablets and phones, with nothing to install. If you need an app in the app stores, we bring in a partner team and stay your one point of contact.' },
       { q: 'What happens to our spreadsheets?', a: 'We move the data into the app and check it with you. You can still export to Excel whenever you need to.' },
       { q: 'How long does it take?', a: 'You get the first part early and the rest follows in stages. The written quote sets out what comes when.' },
-      { q: 'Who owns the app, and where does it run?', a: 'You do. We usually run it in Microsoft’s Irish data centre, backed up in the Netherlands. If what the app does calls for it, it can run on your own computers instead: the recommendation follows what you need. Anything outside the EU only if absolutely necessary and the law allows.' },
+      { q: 'Who owns the app, and where does it run?', a: 'You do. Where it runs depends on what the app needs: a cloud service in the EU, or your own computers if that suits better. The written plan recommends one and says why, before anything is built. Anything outside the EU only if absolutely necessary and the law allows.' },
       { q: 'How much does it cost?', a: 'It depends on what the app needs to do. The first call is free and you get a written quote before any work starts.' },
     ],
     side: { t: 'Outgrown your spreadsheet?', d: 'Show us how it works today. The first call is free.' },
@@ -130,7 +131,7 @@ export default {
       { q: 'How up to date are the numbers?', a: 'As fresh as the sources allow: some update every few minutes, some once a night. The written plan says which is which.' },
       { q: 'Can my accountant see it too?', a: 'Yes, if you want them to. You choose who sees what, and you can still export the figures to Excel or PDF.' },
       { q: 'What if a number looks wrong?', a: 'Each figure shows where it came from, so you can check it against the source. Before we hand it over, we check the totals with you.' },
-      { q: 'Where is my data kept?', a: 'In Microsoft’s Irish data centre, backed up in the Netherlands. Anything outside the EU only if absolutely necessary and the law allows.' },
+      { q: 'Where is my data kept?', a: 'Often where it already lives, or in a cloud service in the EU: whatever suits the job. The written plan says where, before anything is set up. Anything outside the EU only if absolutely necessary and the law allows.' },
       { q: 'How much does it cost?', a: 'It depends on how many places the figures come from. The first call is free and you get a written quote before any work starts.' },
     ],
     side: { t: 'Spending your Sundays on spreadsheets?', d: 'Tell us which numbers you need. The first call is free.' },
@@ -223,7 +224,7 @@ export default {
       { q: 'Do we have to move everything to the cloud?', a: 'No. We recommend the cloud where it saves you money or risk, and keep things local where that suits you better. The recommendation follows what you need.' },
       { q: 'Will you sell us more software?', a: 'Only if it’s absolutely needed. Most businesses already pay for more than they use, so we’d rather cut what you pay for than add to it.' },
       { q: 'We already have an IT person. Can you work with them?', a: 'Yes. We can take on the parts they don’t cover, or go through a plan together. Nobody gets pushed out.' },
-      { q: 'Is our data safe in the cloud?', a: 'Set up properly, it’s safer than one PC in the back room: two-step sign-in, an account for each person, and backups that are checked. We host in Microsoft’s Irish data centre, backed up in the Netherlands. Anything outside the EU only if absolutely necessary and the law allows.' },
+      { q: 'Is our data safe in the cloud?', a: 'Set up properly, it’s safer than one PC in the back room: two-step sign-in, an account for each person, and backups that are checked. The written plan says where your data will be kept, in the EU, before anything is moved. Anything outside the EU only if absolutely necessary and the law allows.' },
       { q: 'How much does it cost, and do we need a monthly plan?', a: 'It depends on how many people and devices are involved. We can look after things on a monthly plan or just when you need us, and the written plan recommends whichever costs you less. The first call is free and you get a written quote before any work starts.' },
     ],
     side: { t: 'Not sure what you’re paying for?', d: 'Tell us what you use today. The first call is free.' },

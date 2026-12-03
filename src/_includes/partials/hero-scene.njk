@@ -1,8 +1,10 @@
 <div class="scene" aria-hidden="true">
   <svg class="street" viewBox="0 0 640 520" preserveAspectRatio="xMidYMax slice" focusable="false">
-    <path class="ln2" d="M0 250V150h60v-40h50v70h40V90h70v60h30v-30h60v80h40V70h80v110h40v-50h60v90h60"/>
-    <g class="win-a"><rect x="168" y="110" width="6" height="8"/><rect x="186" y="130" width="6" height="8"/><rect x="420" y="96" width="6" height="8"/><rect x="438" y="140" width="6" height="8"/><rect x="72" y="166" width="6" height="8"/></g>
-    <g class="win-h"><rect x="404" y="120" width="6" height="8"/><rect x="530" y="160" width="6" height="8"/></g>
+    <!-- A Midlands town at night (2026-12-02, was tower blocks): a terrace with chimney stacks, a gable-fronted shop,
+         a church tower and spire, another terrace, and a three-storey corner house carrying the neon tube -->
+    <path class="ln2" d="M0 250V132H180M0 132V110H180M18 110V92h16v18M22 92v-6M29 92v-6M84 110V94h14v16M88 94v-6M94 94v-6M180 146L215 120L250 146M272 146V94h36V146M272 94L290 34L308 94M290 34V22M285 27h10M284 104h12v16h-12zM330 146V128H470M330 128V112H470M358 112V96h16v16M362 96v-6M369 96v-6M428 112V98h14v14M432 98v-6M438 98v-6M470 250V72H640M470 72l10-14H640M596 58V42h16v16M600 42v-6M607 42v-6"/>
+    <g class="win-a"><rect x="20" y="150" width="7" height="11"/><rect x="104" y="196" width="7" height="11"/><rect x="500" y="118" width="7" height="11"/><rect x="584" y="160" width="7" height="11"/><rect x="620" y="118" width="7" height="11"/></g>
+    <g class="win-h"><rect x="56" y="150" width="7" height="11"/><rect x="528" y="200" width="7" height="11"/></g>
     <path class="ln" d="M0 300h640"/>
     <path class="ln2" d="M30 330h40M110 360h60M500 340h50M560 380h40"/>
     <path class="cable" d="M0 40Q160 120 330 50T640 70"/><path class="cable" d="M0 70Q120 130 260 90"/>
@@ -16,7 +18,8 @@
       <path class="lamp-head" d="M80 58h24l-4 12h-16z"/>
       <ellipse class="lamp-bulb" cx="92" cy="73" rx="7" ry="3.5"/>
     </g>
-    <g data-sign transform="rotate(-9 75 270)"><rect class="blk2" x="16" y="252" width="112" height="36" stroke="var(--amber)" stroke-width="2"/><text class="txt-amb" x="72" y="276" text-anchor="middle">MILL ST.</text></g>
+    <!-- Bilingual, as Irish street signs are (2026-12-03): the Irish name above, as logainm.ie gives it for Mill Street -->
+    <g class="sign-pos"><g data-sign transform="rotate(-9 75 270)"><rect class="blk2" x="19" y="247" width="112" height="46" stroke="var(--amber)" stroke-width="2"/><text class="txt-amb ga" x="75" y="265" text-anchor="middle" lang="ga">Sráid an Mhuilinn</text><text class="txt-amb" x="75" y="285" text-anchor="middle">MILL ST.</text></g></g>
     <path class="cable" d="M640 120Q600 220 585 330"/>
     <rect class="blk2" x="560" y="330" width="52" height="66" stroke="var(--divider)" stroke-width="2"/>
     <path class="hazs" d="M572 352l10 -10 10 10 -10 10z"/>
@@ -25,7 +28,7 @@
     <path d="M500 486h90M520 494h50" stroke="var(--signal)" stroke-width="2" opacity=".35"/>
     <path d="M120 490h120" stroke="var(--amber)" stroke-width="2" opacity=".3"/>
   </svg>
-  <div class="tv bv-lg"><div class="tv-screen bv-md"><canvas width="320" height="256"></canvas><div class="scan"></div><div class="vign"></div></div><span class="dial d1"></span><span class="dial d2"></span><span class="grille"></span><span class="legs"></span><span class="bucket"></span></div>
+  <div class="tv bv-lg"><div class="tv-screen bv-md"><canvas width="320" height="256"></canvas><div class="scan"></div><div class="vign"></div></div><span class="dial d1"></span><span class="dial d2"></span><span class="grille"></span><span class="legs"></span><span class="bucket"></span><span class="splash"><i></i><i></i><i></i></span></div>
   <span class="pipe"><span class="pipe-joint" data-joint></span></span><span class="drop"></span>
   <span class="crate" aria-hidden="true"></span>
   <div class="crew reach flip">{% include "svg/crew.njk" %}</div>

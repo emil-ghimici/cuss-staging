@@ -29,30 +29,41 @@ function fill(r, H, keep, opt = {}) {
   let back = '', backLines = '', wins = '', cables = '', mid = '', neon = '', rust = '', bits = '', lights = '';
   const tops = [], piles = [];   // piles: [x0, x1, top y] of each stack on the ground, the junk CREW walks over
 
-  // Back skyline in two layers (far and near): blocks, stepped roofs, tanks, masts
-  let far = '';
+  // Back skyline in two layers (far and near): a Midlands town, not a city (2026-12-02, was tower blocks and
+  // water tanks). Far: terraces of two or three storeys with pitched roofs and chimney stacks, now and then a church
+  // tower with a spire. Near: telegraph poles, gable-fronted shops, lean-to sheds, two-storey houses with a chimney.
+  let far = '', spires = 0;
+  const stack = (cx, ry) => `M${cx - 5} ${ry}v-9h10v9z`;   // a chimney stack standing on a roof line
   for (let x = -12; x < W + 12;) {
-    const w = ri(r, 30, 80), h = ri(r, H * 0.5, H * 0.96), y = G - h;
-    far += r() < 0.3 ? `<path d="M${x} ${G}V${y + 10}l${w >> 1} -10l${w - (w >> 1)} 10V${G}z"/>` : `<rect x="${x}" y="${y}" width="${w}" height="${h}"/>`;
-    if (r() < 0.5) wins += `<rect x="${x + ri(r, 4, w - 10)}" y="${y + ri(r, 8, h * 0.5)}" width="5" height="4"/>`;
-    x += w + ri(r, -10, 4);
+    if (spires < 1 && x > 80 && r() < 0.08) {
+      const tw = ri(r, 18, 24), th = ri(r, H * 0.5, H * 0.62), ty = G - th, sp = ri(r, H * 0.22, H * 0.32);
+      far += `<path d="M${x} ${G}V${ty}l${tw >> 1} ${-sp}l${tw - (tw >> 1)} ${sp}V${G}z"/>`;
+      spires++; x += tw + ri(r, 2, 8); continue;
+    }
+    const w = ri(r, 60, 150), h = ri(r, H * 0.36, H * 0.62), y = G - h, roof = ri(r, 7, 12);
+    let d = `M${x} ${G}V${y}l${roof} ${-roof}H${x + w - roof}l${roof} ${roof}V${G}z`;
+    for (let cx = x + ri(r, 12, 24); cx < x + w - 14; cx += ri(r, 26, 44)) d += stack(cx, y - roof + 1);
+    far += `<path d="${d}"/>`;
+    for (let k = 0; k < 2; k++) if (r() < 0.5) wins += `<rect x="${x + ri(r, 6, w - 12)}" y="${y + ri(r, 6, Math.max(8, h * 0.5))}" width="4" height="6"/>`;
+    x += w + ri(r, -4, 2);
   }
   for (let x = -12; x < W + 12;) {
-    const w = ri(r, 24, 70), h = ri(r, H * 0.3, H * 0.72), t = r(), y = G - h;
+    const w = ri(r, 24, 64), h = ri(r, H * 0.24, H * 0.5), t = r(), y = G - h;
     if (t < 0.3) {
-      const m = x + (w >> 1);
-      backLines += `M${m} ${G}V${y}M${m - 11} ${y + 10}h22M${m - 7} ${y + 24}h14`;
-      tops.push([m, y]);
-      if (r() < 0.7) lights += `<circle class="${pick(r, ['n-a', 'n-c', 'n-s'])}${r() < 0.5 ? ' j-flk' : ''}" cx="${m}" cy="${y - 3}" r="2.4"/>`;
+      const m = x + (w >> 1), ph = ri(r, H * 0.5, H * 0.72), py = G - ph;
+      backLines += `M${m} ${G}V${py}M${m - 11} ${py + 8}h22M${m - 7} ${py + 18}h14`;
+      tops.push([m, py]);
+      if (r() < 0.5) lights += `<circle class="${pick(r, ['n-a', 'n-c', 'n-s'])}${r() < 0.5 ? ' j-flk' : ''}" cx="${m}" cy="${py - 3}" r="2.4"/>`;
     } else if (t < 0.55) {
-      back += `<path d="M${x} ${G}V${y}h${(w * 0.45) | 0}v${ri(r, 8, 16)}H${x + w}V${G}z"/>`;
-      tops.push([x + 4, y]);
+      back += `<path d="M${x} ${G}V${y}l${w >> 1} ${-ri(r, 10, 16)}L${x + w} ${y}V${G}z"/>`;
+      tops.push([x + (w >> 1), y - 10]);
     } else if (t < 0.68) {
-      back += `<rect x="${x}" y="${y + 6}" width="${w}" height="${h - 6}"/><ellipse cx="${x + w / 2}" cy="${y + 6}" rx="${w / 2}" ry="5"/>`;
+      back += `<path d="M${x} ${G}V${y + 10}L${x + w} ${y}V${G}z"/>`;
     } else {
-      back += `<rect x="${x}" y="${y}" width="${w}" height="${h}"/>`;
-      tops.push([x + w - 3, y]);
-      for (let k = 0; k < 3; k++) if (r() < 0.5) wins += `<rect x="${x + ri(r, 4, w - 10)}" y="${y + ri(r, 6, Math.max(8, h - 20))}" width="5" height="4"/>`;
+      const roof = ri(r, 6, 10);
+      back += `<path d="M${x} ${G}V${y}l${roof} ${-roof}H${x + w - roof}l${roof} ${roof}V${G}z${stack(x + w - 12, y - roof + 1)}"/>`;
+      tops.push([x + w - 12, y - roof - 8]);
+      for (let k = 0; k < 2; k++) if (r() < 0.5) wins += `<rect x="${x + ri(r, 4, w - 10)}" y="${y + ri(r, 6, Math.max(8, h * 0.5))}" width="4" height="6"/>`;
     }
     x += w + ri(r, -8, 6);
   }

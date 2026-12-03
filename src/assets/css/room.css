@@ -97,6 +97,8 @@ html.js .shop .acts[hidden]{display:grid;visibility:hidden}
   .wall-before,.shop.n4 .wall-before{left:calc(10 * var(--u));top:calc(10 * var(--u));width:calc(552 * var(--u));grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:calc(150 * var(--u));gap:calc(12 * var(--u)) calc(12 * var(--u))}
   .shop.n4 .wall-before{grid-auto-rows:calc(200 * var(--u))}
   .scrn{padding:calc(6 * var(--u))}
+  /* The Bank's note sits at the Statement screen's lower right, so it never covers the screen's title (2026-12-03) */
+  .s-bank .sticky{top:auto;bottom:calc(-26 * var(--u));right:calc(-6 * var(--u))}
   .glass{padding:1px 4px;line-height:1.25}
   .s-mail b{display:none}
   .s-title .dim{display:none}

@@ -130,12 +130,19 @@ html.still .cursor{animation:none}
 .assist{margin:var(--space-5) 0 var(--space-3);color:var(--ink-muted);font-size:16px;display:grid}
 .assist>span{grid-area:1/1}
 .assist-size{visibility:hidden}
-/* "No email app? Write to:" above; the address and its copy button one unit below, never split (2026-12-02) */
+/* "No email app? Write to:", the address and its copy button on one line where they fit (2026-12-03); the address and
+   button are one unit that never splits, so where the line is short the lead-in moves above. "Address copied ✓" sits in
+   the lead-in's cell, so the line keeps its width. */
 .copy-row{margin:0 0 var(--space-4);color:var(--ink-muted);font-size:16px}
 .copy-row p{margin:0}
-.addr-copy{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-2) var(--space-3);margin-top:var(--space-1)!important}
+.addr-copy{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-1) var(--space-2)}
+.addr-copy .lead-in{display:grid}
+.addr-copy .lead-in>span{grid-area:1/1}
+.addr-copy .unit{display:inline-flex;align-items:center;gap:var(--space-2);white-space:nowrap}
 .copy-row strong{color:var(--ink);font-weight:700;white-space:nowrap}
-.copy-row .done{color:var(--signal);font-weight:700}
+.copy-row .done{color:var(--signal);font-weight:700;visibility:hidden}
+.copy-row .copied [data-lead]{visibility:hidden}
+.copy-row .copied .done{visibility:visible}
 .fineprint{margin:var(--space-3) 0 0;font-weight:700}
 .phone-line{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-2) var(--space-3);margin:var(--space-2) 0 0;color:var(--ink-muted)}
 .phone-line .btn{color:var(--ink);white-space:nowrap}

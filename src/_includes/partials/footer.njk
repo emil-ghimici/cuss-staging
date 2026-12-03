@@ -23,8 +23,10 @@
       </nav>
       <div><h2 class="ftr-h">Get in touch</h2>
         <ul class="plain">
-          <li><a href="mailto:{{ site.email }}">{{ site.email }}</a></li>
-          <li><a href="tel:{{ site.phone.tel }}">{{ site.phone.display }}</a></li>
+          {#- Each with its copy button on its own line (2026-12-03): a desktop can't use the phone link, and a browser
+              without an email app can't use the email link. "Copied ✓" shows over the button for a moment; nothing moves. #}
+          <li class="ftr-copy"><a class="addr" href="mailto:{{ site.email }}">{{ site.email }}</a><button class="ibtn bv-md js-only" type="button" data-copy="ftr-email" data-copy-value="{{ site.email }}" aria-label="Copy the email address" title="Copy">{% icon "copy" %}</button><span class="ok" aria-live="polite"></span></li>
+          <li class="ftr-copy"><a class="addr" href="tel:{{ site.phone.tel }}">{{ site.phone.display }}</a><button class="ibtn bv-md js-only" type="button" data-copy="ftr-phone" data-copy-value="{{ site.phone.display }}" aria-label="Copy the phone number" title="Copy">{% icon "copy" %}</button><span class="ok" aria-live="polite"></span></li>
         </ul>
         <p class="muted ftr-town">{{ site.town }}</p>
       </div>

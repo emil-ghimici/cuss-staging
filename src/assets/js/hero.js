@@ -302,17 +302,18 @@
   function besideTV() { return phone ? tvRight() - crewW() - 4 : tvRight() + 2; }
   function nearTV() { return Math.abs(crew.x - besideTV()) < 140; }
   var THINGS = {
+    // Everything starts broken (2026-12-03): see derelict() below for how each one looks while it is
     tube: { at: [550, 96], broken: function () { return tube && !tube.classList.contains('fixed'); },
       fix: function () { tube.classList.add('fixed'); breakLater(25000, 25000, function () { tube.classList.remove('fixed'); }); } },
     junction: { at: [586, 352], broken: function () { return spark && spark.classList.contains('on'); },
-      fix: function () { spark.classList.remove('on'); } },
-    sign: { at: [72, 270], broken: function () { return sign && sign.getAttribute('transform').indexOf('rotate(0') !== 0; },
+      fix: function () { spark.classList.remove('on'); breakLater(30000, 90000, function () { spark.classList.add('on'); }); } },
+    sign: { at: [75, 270], broken: function () { return sign && sign.getAttribute('transform').indexOf('rotate(0') !== 0; },
       fix: function () { sign.setAttribute('transform', 'rotate(0 75 270)'); breakLater(60000, 60000, function () { sign.setAttribute('transform', 'rotate(-9 75 270)'); }); } },
-    // Street lamp: the bulb flickers out (≤ 3 flickers) and goes dark; he unscrews it and fits a spare
-    lamp: { at: [92, 66], broken: function () { return lamp && (lamp.classList.contains('dark') || lamp.classList.contains('failing')); },
-      breakIt: function () { lamp.classList.add('failing'); wait(1200, true).then(function () { lamp.classList.remove('failing'); lamp.classList.add('dark'); }); },
-      fix: function () { lamp.classList.remove('dark', 'failing'); breakLater(30000, 90000, THINGS.lamp.breakIt); } },
-    // Dripping pipe: one drop every 1.5 s into the bucket; two quarter-turns of a wrench, one last drop, then dry
+    // Street lamp: a faulty bulb goes off and on; he unscrews it and fits a spare
+    lamp: { at: [92, 66], broken: function () { return lamp && lamp.classList.contains('faulty'); },
+      breakIt: function () { lamp.classList.add('faulty'); },
+      fix: function () { lamp.classList.remove('dark', 'faulty'); breakLater(30000, 90000, THINGS.lamp.breakIt); } },
+    // Dripping pipe: one drop every 5 s into the bucket; two quarter-turns of a wrench, one last drop, then dry
     pipe: { el: joint, broken: function () { return scene.classList.contains('leak') && !pipeFixing; },
       breakIt: function () { joint.style.transform = ''; scene.classList.add('leak'); },
       fix: function () {
@@ -322,10 +323,36 @@
       } }
   };
   var pipeFixing = false;
-  // At most two things broken at once, and nothing breaks during the tea break: a break that is due waits its turn
+  // How the broken things look while they are broken (2026-12-03), each on its own random rhythm, on the crew's clock
+  // (so all of it stops off screen, in a hidden tab and on a long tea break): the tube dips 1–3 times every 2–7 s; the
+  // junction box throws a burst of 1–3 sparks every 2–6 s; the lamp goes dark for 0.3–1.5 s, then stays lit 2–8 s.
+  function rnd(a, b) { return a + Math.random() * (b - a); }
+  function every(min, max, fn) { return wait(rnd(min, max), true).then(fn).then(function () { return every(min, max, fn); }); }
+  function derelict() {
+    if (tube) every(2000, 7000, function () {
+      if (tube.classList.contains('fixed')) return;
+      var n = 1 + ((Math.random() * 3) | 0), k = Promise.resolve();
+      for (var i = 0; i < n; i++) k = k.then(function () { tube.classList.add('dip'); return wait(rnd(80, 140), true); })
+        .then(function () { tube.classList.remove('dip'); return wait(rnd(150, 250), true); });
+      return k;
+    });
+    if (spark) every(2000, 6000, function () {
+      if (!spark.classList.contains('on')) return;
+      spark.style.setProperty('--n', 1 + ((Math.random() * 3) | 0));
+      spark.classList.remove('on'); void spark.getBBox(); spark.classList.add('on');
+    });
+    if (lamp) every(2000, 8000, function () {
+      if (!lamp.classList.contains('faulty')) return;
+      lamp.classList.add('dark');
+      return wait(rnd(300, 1500), true).then(function () { lamp.classList.remove('dark'); });
+    });
+  }
+  // At most two things broken at once (2026-12-03: for re-breaks; at the start all five are broken), and nothing
+  // breaks during the tea break: a break that is due waits its turn
   function brokenCount() { return Object.keys(THINGS).filter(function (id) { return THINGS[id].broken(); }).length; }
   var FAST = /crew-fast/.test(location.hash) ? 0.1 : 1;   // dev checks only (scripts/dev/probe-jobs.js): ten times sooner
   var TEA_AFTER = /crew-tea-soon/.test(location.hash) ? 3000 : 45000;   // dev checks only (scripts/dev/probe-tea.js): tea after 3 s
+  var fixes = 0;   // things he has mended (the TV not counted): his first tea waits for the TV and two more (2026-12-03)
   function breakLater(min, max, fn) {
     return wait((min + Math.random() * (max - min)) * FAST, true).then(function tryBreak() {
       if (resting || brokenCount() >= 2) return wait(5000, true).then(tryBreak);
@@ -343,7 +370,7 @@
       .then(retract);
   }
   // On phones the sign is reached at its far end, so the arm passes over the bezel, not the screen
-  function atOf(id) { var a = THINGS[id].at; return id === 'sign' && phone ? [30, 270] : a; }
+  function atOf(id) { var a = THINGS[id].at; return id === 'sign' && phone ? [52, 270] : a; }   // its half-size phone hang
   function standFor(id) {
     if (phone) return id === 'sign' || id === 'lamp' ? tvLeft() - crewW() * 0.25 : tvRight() - crewW() - 4;
     if (id === 'sign' || id === 'lamp') return Math.max(0, vx(100) - crewW() / 2);
@@ -403,7 +430,7 @@
     var t = THINGS[id];
     return walkTo(standFor(id))
       .then(function () { mutter('job'); return fixMove(id); })
-      .then(function () { t.fix(); });
+      .then(function () { if (t.broken()) { t.fix(); fixes++; } });   // a round on something whole is only a check
   }
   // A pause between jobs, cut short (after 2–6 s) if the picture breaks meanwhile
   function pause(ms) {
@@ -504,11 +531,17 @@
   function life() {
     return pause(4000 + Math.random() * 4000).then(function () {
       if (crew.needTV) return fixTV();
-      if (performance.now() - lastAny > TEA_AFTER) return rest();
+      if (fixes >= 2 && performance.now() - lastAny > TEA_AFTER) return rest();
       if (Math.random() < 0.2) mutter('idle');
-      var ids = phone ? ['tube', 'junction', 'sign'] : ['tube', 'junction', 'sign', 'off'];
-      ['lamp', 'pipe'].forEach(function (id) { if (THINGS[id].broken()) ids.push(id, id); });   // only when broken, and likelier
-      var id = ids[(Math.random() * ids.length) | 0];
+      // Broken things first, the nearest first (2026-12-03); with nothing broken, his rounds and trips off-scene
+      var broken = Object.keys(THINGS).filter(function (k) { return THINGS[k].broken(); }), id;
+      if (broken.length) {
+        broken.sort(function (a, b) { return Math.abs(standFor(a) - crew.x) - Math.abs(standFor(b) - crew.x); });
+        id = broken[0];
+      } else {
+        var ids = phone ? ['tube', 'junction', 'sign'] : ['tube', 'junction', 'sign', 'off'];
+        id = ids[(Math.random() * ids.length) | 0];
+      }
       return job(id).then(function () { if (crew.needTV) return wait(2000 + Math.random() * 4000).then(fixTV); });
     }).then(life);
   }
@@ -743,9 +776,12 @@
         crew.needTV = true;
       }
     });
-    if (spark) setInterval(function () { if (running && !resting && brokenCount() < 2 && !spark.classList.contains('on') && Math.random() < 0.3) spark.classList.add('on'); }, 9000);
-    if (lamp) breakLater(30000, 90000, THINGS.lamp.breakIt);
-    if (joint) breakLater(30000, 90000, THINGS.pipe.breakIt);
+    // All five start broken (2026-12-03): the tube flickers, the box sparks, the lamp is faulty, the pipe drips and the
+    // sign hangs crooked (as drawn). After a fix, each breaks again in its own time (breakLater).
+    if (spark) spark.classList.add('on');
+    if (lamp) THINGS.lamp.breakIt();
+    if (joint) THINGS.pipe.breakIt();
+    derelict();
     firstEntrance();
   }
   function whenIdle(fn) {

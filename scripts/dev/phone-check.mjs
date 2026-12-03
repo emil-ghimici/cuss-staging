@@ -38,9 +38,17 @@ function probe() {
     }
     if (r.width < 47.5 || r.height < 47.5) out.push(`tap ${Math.round(r.width)}×${Math.round(r.height)} ${name(e)} "${(e.textContent || e.value || '').trim().slice(0, 30)}"`);
   });
+  // The Control room's sticky note never covers its screen's title (2026-12-03: "check who paid??" covered "Statement")
+  document.querySelectorAll('.scrn .sticky').forEach((n) => {
+    const t = n.closest('.scrn').querySelector('.s-title'); if (!t) return;
+    const a = n.getBoundingClientRect(), b = t.getBoundingClientRect();
+    if (a.width && b.width && a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top) out.push(`note "${n.textContent.trim()}" covers the title "${t.textContent.trim()}"`);
+  });
   return [...new Set(out)];
 }
-let fails = 0;
+// It proves it looks: at 360 in the dark, the note is put back where it was before 2026-12-03 and must be caught.
+const plantNote = `(() => { const n = document.querySelector('.s-bank .sticky'); n.style.top = 'calc(-12 * var(--u))'; n.style.bottom = 'auto'; n.style.right = 'calc(-8 * var(--u))'; })()`;
+let fails = 0, noteCaught = null;
 for (const scheme of ['dark', 'light']) for (const width of [360, 375]) {
   await send('Emulation.setDeviceMetricsOverride', { width, height: 800, deviceScaleFactor: 1, mobile: true });
   await send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-color-scheme', value: scheme }, { name: 'prefers-reduced-motion', value: 'reduce' }] });
@@ -51,6 +59,13 @@ for (const scheme of ['dark', 'light']) for (const width of [360, 375]) {
     const r = (await send('Runtime.evaluate', { expression: '(' + probe.toString() + ')()', returnByValue: true })).result.result.value || ['probe failed'];
     fails += r.length;
     console.log(scheme, width, spec.slice(0, 70), r.length ? '\n   ' + r.join('\n   ') : 'ok');
+    if (scheme === 'dark' && width === 360 && p === '/' && !pre) {
+      await send('Runtime.evaluate', { expression: plantNote });
+      const q = (await send('Runtime.evaluate', { expression: '(' + probe.toString() + ')()', returnByValue: true })).result.result.value || [];
+      noteCaught = q.some((x) => /^note /.test(x));
+      console.log('   planted (the note where it was):', noteCaught ? 'caught' : 'NOT CAUGHT');
+    }
   }
 }
+if (specs.includes('/') && !noteCaught) { console.log('The note check missed its planted break: it is not looking.'); fails++; }
 ws.close(); chrome.kill(); process.exit(fails ? 1 : 0);

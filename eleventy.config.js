@@ -3,7 +3,7 @@ import { HtmlBasePlugin } from '@11ty/eleventy';
 import { inlineCss, inlineDemoCss } from './src/_lib/css.js';
 import { icon } from './src/_lib/icons.js';
 import { jsonld } from './src/_lib/jsonld.js';
-import { compose } from './src/_lib/compose.js';
+import { compose, checkMailBody } from './src/_lib/compose.js';
 import { junk, junkSky } from './src/_lib/junk.js';
 import chips from './src/_data/chips.js';
 import { writeOgImages, ogSlug } from './src/_lib/og.js';
@@ -87,6 +87,8 @@ export default function (cfg) {
   cfg.on('eleventy.before', () => checkCountGuard());
   // Build check: hover effects only on devices that hover (src/_lib/hover-guard.js)
   cfg.on('eleventy.before', () => checkHoverGuard());
+  // Build check: the email's sign-off is said once, whatever the visitor typed last (src/_lib/compose.js)
+  cfg.on('eleventy.before', () => checkMailBody());
 
   // Open Graph images: one per page, rendered after the build from each page's og:title (src/_lib/og.js)
   cfg.addFilter('ogSlug', ogSlug);
