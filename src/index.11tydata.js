@@ -21,8 +21,8 @@ export default {
   why: [
     { icon: 'map-pin', t: 'Local, and happy to meet', d: 'Based in Athlone. We’ll come to you anywhere around the Midlands, and work remotely across Ireland.' },
     { icon: 'message-circle', t: 'Plain English', d: 'No jargon, no 40-page proposals. You’ll always know what you’re paying for and why.' },
-    { icon: 'key', t: 'You own it', d: 'Your software, your data, your accounts. No lock-in if you ever want to move on.' },
-    { icon: 'shield', t: 'Careful with your data', d: 'The written plan says where your data will be kept and why, before anything is set up. In the EU, and outside it only if absolutely necessary and the law allows. GDPR-minded from day one.' },
+    { icon: 'key', t: 'You own it', d: 'Your software, your data, your accounts. If you move on, they go with you; on a platform like a shop builder, the plan says up front what moves and what doesn’t.' },
+    { icon: 'shield', t: 'Careful with your data', d: 'The written plan says where your data will be kept and why, before anything is set up. In the EU wherever we can. If the service we propose for the job keeps data outside the EU (a shop platform, for example), it says so before you decide: where the data goes, why, and the legal safeguard. GDPR-minded from day one.' },
   ],
   faqs: [
     { q: 'How much does it cost?', a: 'It depends on the job, so we don’t publish prices. The first call is free, and you get a written quote before any work starts. No surprises.' },

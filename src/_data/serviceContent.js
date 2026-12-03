@@ -4,8 +4,9 @@
 // out still renders as a clearly marked placeholder (dashed amber outline, "Copy to come") and is left out of the
 // FAQPage structured data. Don't fill fields by guessing.
 // Hosting line (reworded 2026-12-03, was "Microsoft's Irish data centre, backed up in the Netherlands"): where the data
-// is kept is in the written plan before anything is set up; in the EU, and outside it only if absolutely necessary and
-// the law allows. Not every build runs on one provider. The practice behind it: CuSS-project-rules.md, rules D1–D4.
+// is kept is in the written plan before anything is set up; in the EU wherever we can, and if the service we propose
+// keeps data outside the EU (a shop platform), the plan says where, why and the legal safeguard before the client
+// decides. Not every build runs on one provider. The practice behind it: CuSS-project-rules.md, rules D1–D4 (D2).
 // story: the one-paragraph story beside the before/after screens (pages without the Control room).
 // H1s and titles follow the README pattern "<Service> for small businesses in Ireland".
 // bandTip: CREW's band tip line (README section 7, approved 2026-11-17).
@@ -46,7 +47,7 @@ export default {
       { q: 'Do I have to change the software I use?', a: 'Usually not. We connect the tools you already have where we can, and only suggest a change if it clearly saves you money or time.' },
       { q: 'What happens if something goes wrong?', a: 'Every automation logs what it did, stops and tells you when something looks unusual, and can be switched off with one click.' },
       { q: 'How much does it cost?', a: 'It depends on what’s being connected. The first call is free and you get a written quote before any work starts.' },
-      { q: 'Is my data safe?', a: 'Where it’s kept is in the written plan before anything is built: in the EU, and outside it only if absolutely necessary and the law allows. The automation gets only the access it needs, and we never sell or share your data.' },
+      { q: 'Is my data safe?', a: 'Where it’s kept is in the written plan before anything is built. In the EU wherever we can. If the service we propose for the job keeps data outside the EU (a shop platform, for example), the written plan says so before you decide: where the data goes, why, and the legal safeguard. The automation gets only the access it needs, and we never sell or share your data.' },
     ],
     side: { t: 'Got a task in mind?', d: 'Tell us how it’s done today. The first call is free.' },
     related: ['custom-software', 'dashboards', 'ai-data'],
@@ -89,7 +90,7 @@ export default {
       { q: 'Can my team use it on their phones?', a: 'Yes. It runs in the browser on computers, tablets and phones, with nothing to install. If you need an app in the app stores, we bring in a partner team and stay your one point of contact.' },
       { q: 'What happens to our spreadsheets?', a: 'We move the data into the app and check it with you. You can still export to Excel whenever you need to.' },
       { q: 'How long does it take?', a: 'You get the first part early and the rest follows in stages. The written quote sets out what comes when.' },
-      { q: 'Who owns the app, and where does it run?', a: 'You do. Where it runs depends on what the app needs: a cloud service in the EU, or your own computers if that suits better. The written plan recommends one and says why, before anything is built. Anything outside the EU only if absolutely necessary and the law allows.' },
+      { q: 'Who owns the app, and where does it run?', a: 'You do. Where it runs depends on what the app needs: a cloud service in the EU, or your own computers if that suits better. The written plan recommends one and says why, before anything is built. In the EU wherever we can. If the service we propose for the job keeps data outside the EU (a shop platform, for example), the written plan says so before you decide: where the data goes, why, and the legal safeguard.' },
       { q: 'How much does it cost?', a: 'It depends on what the app needs to do. The first call is free and you get a written quote before any work starts.' },
     ],
     side: { t: 'Outgrown your spreadsheet?', d: 'Show us how it works today. The first call is free.' },
@@ -131,7 +132,7 @@ export default {
       { q: 'How up to date are the numbers?', a: 'As fresh as the sources allow: some update every few minutes, some once a night. The written plan says which is which.' },
       { q: 'Can my accountant see it too?', a: 'Yes, if you want them to. You choose who sees what, and you can still export the figures to Excel or PDF.' },
       { q: 'What if a number looks wrong?', a: 'Each figure shows where it came from, so you can check it against the source. Before we hand it over, we check the totals with you.' },
-      { q: 'Where is my data kept?', a: 'Often where it already lives, or in a cloud service in the EU: whatever suits the job. The written plan says where, before anything is set up. Anything outside the EU only if absolutely necessary and the law allows.' },
+      { q: 'Where is my data kept?', a: 'Often where it already lives, or in a cloud service in the EU: whatever suits the job. The written plan says where, before anything is set up. In the EU wherever we can. If the service we propose for the job keeps data outside the EU (a shop platform, for example), the written plan says so before you decide: where the data goes, why, and the legal safeguard.' },
       { q: 'How much does it cost?', a: 'It depends on how many places the figures come from. The first call is free and you get a written quote before any work starts.' },
     ],
     side: { t: 'Spending your Sundays on spreadsheets?', d: 'Tell us which numbers you need. The first call is free.' },
@@ -144,12 +145,12 @@ export default {
   },
   websites: {
     h1: 'Websites for small businesses in Ireland',
-    lead: 'We build fast, clear websites that tell people what you do, where you are and how to reach you, on any phone. Built to load in a second and to be found on Google.',
+    lead: 'We build fast, clear websites that tell people what you do, where you are and how to reach you, on any phone. Built to load as fast as what you need allows, and to be found on Google.',
     seoDescription: 'Fast, clear websites for small businesses in Ireland: what you do, where you are and how to reach you, on any phone. Built to be found on Google.',
     bandTip: 'Open for business, even at 3 a.m.',
     what: [
       'For most local businesses, the website is the first thing a new customer sees: usually on a phone, often in a hurry. If it’s slow, hard to read or out of date, they go back to Google and pick the next one.',
-      'A good small-business website doesn’t need to be big. It needs to load in a second, answer the questions people actually have (what you do, where you are, when you’re open, how to get in touch) and make calling or finding you one tap away. That’s what we build.',
+      'A good small-business website doesn’t need to be big. It needs to load as fast as it can, answer the questions people actually have (what you do, where you are, when you’re open, how to get in touch) and make calling or finding you one tap away. That’s what we build.',
     ],
     get: [
       'A site that loads fast on any phone, tablet or computer',
@@ -177,7 +178,7 @@ export default {
       { q: 'How long does a website take?', a: 'It depends on how many pages you need. The written quote sets out what comes when, and you see a first version early.' },
       { q: 'Will it show up on Google?', a: 'Every site gets the basics Google looks for: fast pages, clear headings, your location and services spelled out, and a sitemap. We also set up your Google Business Profile, which is what puts you on Maps. Nobody can honestly promise the top spot, but a fast, clear site gives you the best start.' },
       { q: 'I already have a website. Can you fix it instead?', a: 'Sometimes, yes. We’ll look at what you have on the first call and tell you honestly whether it’s worth fixing or quicker to start again.' },
-      { q: 'Who owns the website, and where is it hosted?', a: 'You do: the domain, the content and the accounts are in your name, so you can move on whenever you like. Where it’s hosted depends on your budget, the size of the site and what it needs to do. The written plan recommends a host, says where it is and what it costs, before anything is set up. Anything outside the EU only if absolutely necessary and the law allows.' },
+      { q: 'Who owns the website, and where is it hosted?', a: 'You do: the domain, the content and the accounts are in your name, so they’re yours to keep. If it’s built on a platform (an online shop, say), the written plan says what moves with you if you ever leave it. Where it’s hosted depends on your budget, the size of the site and what it needs to do. The written plan recommends a host, says where it is and what it costs, before anything is set up. In the EU wherever we can. If the service we propose for the job keeps data outside the EU (a shop platform, for example), the written plan says so before you decide: where the data goes, why, and the legal safeguard.' },
       { q: 'Can I update it myself?', a: 'It depends on the site. Simple changes like opening hours, prices or photos can go in a small settings panel you manage yourself. Anything bigger goes through us, or whoever you choose for the job: it’s your site, so you’re never tied to us. The written plan says which is which for yours.' },
       { q: 'How much does it cost?', a: 'It depends on the pages and features you need. The first call is free and you get a written quote before any work starts.' },
     ],
@@ -224,7 +225,7 @@ export default {
       { q: 'Do we have to move everything to the cloud?', a: 'No. We recommend the cloud where it saves you money or risk, and keep things local where that suits you better. The recommendation follows what you need.' },
       { q: 'Will you sell us more software?', a: 'Only if it’s absolutely needed. Most businesses already pay for more than they use, so we’d rather cut what you pay for than add to it.' },
       { q: 'We already have an IT person. Can you work with them?', a: 'Yes. We can take on the parts they don’t cover, or go through a plan together. Nobody gets pushed out.' },
-      { q: 'Is our data safe in the cloud?', a: 'Set up properly, it’s safer than one PC in the back room: two-step sign-in, an account for each person, and backups that are checked. The written plan says where your data will be kept, in the EU, before anything is moved. Anything outside the EU only if absolutely necessary and the law allows.' },
+      { q: 'Is our data safe in the cloud?', a: 'Set up properly, it’s safer than one PC in the back room: two-step sign-in, an account for each person, and backups that are checked. The written plan says where your data will be kept before anything is moved. In the EU wherever we can. If the service we propose for the job keeps data outside the EU (a shop platform, for example), the written plan says so before you decide: where the data goes, why, and the legal safeguard.' },
       { q: 'How much does it cost, and do we need a monthly plan?', a: 'It depends on how many people and devices are involved. We can look after things on a monthly plan or just when you need us, and the written plan recommends whichever costs you less. The first call is free and you get a written quote before any work starts.' },
     ],
     side: { t: 'Not sure what you’re paying for?', d: 'Tell us what you use today. The first call is free.' },
@@ -269,7 +270,7 @@ export default {
       { q: 'Will AI send things to my customers on its own?', a: 'Not unless you want it to. We set it up to draft and suggest, and a person approves anything that goes out.' },
       { q: 'Do I need lots of data to start?', a: 'No. Jobs like drafting replies or reading forms work from a handful of examples. Bigger analysis needs more history, and the first call tells you which yours is.' },
       { q: 'Who are your partners?', a: 'Specialists in data and machine learning we’ve worked with and trust, brought in for the bigger projects. You deal with us throughout, and the written plan says who else is involved.' },
-      { q: 'Is my data used to train AI models?', a: 'It depends on the AI service the job runs on: each provider’s own terms apply. The written plan names the service and says plainly whether it may use your data for training, so you decide with the facts in front of you. Anything outside the EU only if absolutely necessary and the law allows.' },
+      { q: 'Is my data used to train AI models?', a: 'It depends on the AI service the job runs on: each provider’s own terms apply. The written plan names the service and says plainly whether it may use your data for training, so you decide with the facts in front of you. The same goes for AI built into a platform or tool we set up for you (a shop platform’s assistant, say): the plan names it, says whether it may learn from your data, and whether it can be switched off. In the EU wherever we can. If the service we propose for the job keeps data outside the EU (a shop platform, for example), the written plan says so before you decide: where the data goes, why, and the legal safeguard.' },
       { q: 'How much does it cost?', a: 'It depends on the job and the AI service it runs on. The first call is free, and the written quote covers both the build and the running costs before any work starts.' },
     ],
     side: { t: 'Got a job that repeats all day?', d: 'Show us a few examples. The first call is free.' },
