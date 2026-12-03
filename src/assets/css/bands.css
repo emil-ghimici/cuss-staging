@@ -43,9 +43,9 @@
 /* Dashboards: the needle swings from zero to a reading */
 .band .needle{transform-box:view-box;transform-origin:220px 46px;transition:transform .9s cubic-bezier(.3,1.5,.5,1)}
 .band.done .needle{transform:rotate(130deg)}
-/* Websites: the shutter goes up, the neon comes on */
-.band .shutter{transition:transform .9s cubic-bezier(.2,.8,.2,1)}
-.band.done .shutter{transform:translateY(-62px)}
+/* Websites: the shutter goes up, the neon comes on (class .roller, not .shutter: the Control room styles .shutter page-wide) */
+.band .roller{transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.band.done .roller{transform:translateY(-62px)}
 /* Cloud: the dish turns the right way, the signal bars fill one by one */
 .band .dish{transform-box:view-box;transform-origin:246px 56px;transform:rotate(150deg);transition:transform 1s cubic-bezier(.3,1.3,.5,1)}
 .band.done .dish{transform:none}
@@ -80,6 +80,18 @@
 
 .band.paused *{animation-play-state:paused!important}
 html.still .band *{transition:none!important;animation:none!important}
+/* Reduced motion: the done look from the first paint (band.js adds .done only once the page is idle), and the
+   states the done look reaches through an animation (the Contact flap) set directly, since animations are off */
+html.still .band .lit{opacity:1}
+html.still .band .neon,html.still .band .bulb,html.still .band .pane{filter:drop-shadow(0 0 6px var(--glow-amber))}
+html.still .band .cone{opacity:.3}
+html.still .band .bolt,html.still .band .key{transform:rotate(90deg)}
+html.still .band .jam{transform:translateX(60px)}
+html.still .band .needle{transform:rotate(130deg)}
+html.still .band .roller{transform:translateY(-62px)}
+html.still .band .crate-h{transform:translate(164px,-11px)}
+html.still .band .mscr{fill:var(--phosphor);opacity:.35}
+html.still .band .dish,html.still .band .plug,html.still .band .switch,html.still .band .flap,html.still .band .drawer{transform:none}
 
 @media (max-width: 760px){
   .band{height:96px}

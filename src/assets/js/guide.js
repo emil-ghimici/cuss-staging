@@ -152,12 +152,64 @@
     var p = seat.path || (seat.path = stripPath(seat));
     return pathAt(p, p.y, x);
   }
+  // Text on screen, as the rectangles of its own characters (a Range over each text node), not its elements' boxes:
+  // a heading's box runs the whole width, its words don't. Read once per scroll position and reused for 300 ms.
+  var txtCache = null;
+  function textRects() {
+    var now = performance.now();
+    if (txtCache && txtCache.sy === scrollY && txtCache.sx === scrollX && now - txtCache.t < 300) return txtCache.rects;
+    var rects = [], rg = doc.createRange(), w = doc.createTreeWalker(doc.body, NodeFilter.SHOW_TEXT, null), n;
+    while ((n = w.nextNode())) {
+      if (!n.nodeValue.trim()) continue;
+      var p = n.parentElement;
+      if (!p || crewEl.contains(p) || p.closest('svg, script, style, [aria-hidden="true"]')) continue;
+      rg.selectNodeContents(n);
+      var rs = rg.getClientRects();
+      for (var i = 0; i < rs.length; i++) if (rs[i].width && rs[i].bottom > 0 && rs[i].top < innerHeight) rects.push(rs[i]);
+    }
+    txtCache = { t: now, sy: scrollY, sx: scrollX, rects: rects };
+    return rects;
+  }
+  // Where along a box's top edge his left edge may go without his body covering any text (2026-12-03): seated, he
+  // stands above the edge with his tracks hanging into the box, so the words just above it (the heading over a list of questions or a pair of screens)
+  // rule out the stretch under them. A list of [from, to] ranges; empty when the whole edge is under text.
+  function clearSpots(seat) {
+    if (seat.free) return seat.free;
+    var lo = seat.left + 6, hi = Math.max(lo, seat.right - cw() - 6), y0 = seat.top - ch() + dangle(), y1 = seat.top + dangle();   // his tracks too: they hang into the box's top
+    var free = [[lo, hi]];
+    textRects().forEach(function (r) {
+      if (r.bottom <= y0 || r.top >= y1) return;
+      var a = r.left - cw() - 4, b = r.right + 4, next = [];
+      free.forEach(function (f) {
+        if (b <= f[0] || a >= f[1]) { next.push(f); return; }
+        if (a > f[0]) next.push([f[0], a]);
+        if (b < f[1]) next.push([b, f[1]]);
+      });
+      free = next;
+    });
+    return (seat.free = free);
+  }
   function seatX(seat, nearX) {
     if (seat.x !== undefined) return seat.x;
     var lo = seat.left + 6, hi = seat.right - cw() - 6;
     if (hi < lo) return lo;
-    if (mqPhone.matches && !seat.strip) return hi;          // phones: the right-hand end keeps most text clear
-    return Math.max(lo, Math.min(hi, nearX - cw() / 2));
+    var want = mqPhone.matches && !seat.strip ? hi                // phones: the right-hand end keeps most text clear
+      : Math.max(lo, Math.min(hi, nearX - cw() / 2));
+    if (seat.strip) return want;
+    var free = clearSpots(seat), best = want, bd = Infinity;
+    free.forEach(function (f) {                                   // the clear spot closest to where he'd go
+      var x = Math.max(f[0], Math.min(f[1], want)), d = Math.abs(x - want);
+      if (d < bd) { bd = d; best = x; }
+    });
+    return best;
+  }
+  // The spot on a box nearest to x where he covers no text: where he lands (and falls to) before any roll
+  function nearestClear(seat, x) {
+    var lo = seat.left + 6, hi = Math.max(lo, seat.right - cw() - 6), want = Math.max(lo, Math.min(hi, x));
+    if (seat.strip) return want;
+    var best = want, bd = Infinity;
+    clearSpots(seat).forEach(function (f) { var c = Math.max(f[0], Math.min(f[1], want)), d = Math.abs(c - want); if (d < bd) { bd = d; best = c; } });
+    return best;
   }
   function seatY(seat, x) { return topAt(seat, x) - ch() + dangle(); }
   function candidates() {
@@ -166,7 +218,9 @@
       if (el.closest('[data-crew-home], [data-hero], [data-shop], .g-doc') || el.offsetParent === null) return;
       if (el.closest('[data-crew-never]')) return;
       var s = seatOf(el);
-      if (s.top >= minTop && s.top <= maxTop) out.push(s);
+      if (s.top < minTop || s.top > maxTop) return;
+      if (!s.strip && !clearSpots(s).length) return;             // nowhere on it clear of text: the next box instead
+      out.push(s);
     });
     return out;
   }
@@ -301,7 +355,7 @@
     var tx = toHome ? seat.x : seat.wantX !== undefined ? seat.wantX : seatX(seat, handAt().x);
     var x0 = pos.x, y0 = pos.y;
     // The nearest spot on the box he can sit on, from where he is (on a junk strip: straight below him)
-    var landX = toHome ? tx : seat.x !== undefined ? seat.x : Math.max(seat.left + 6, Math.min(Math.max(seat.left + 6, seat.right - cw() - 6), x0));
+    var landX = toHome ? tx : seat.x !== undefined ? seat.x : nearestClear(seat, x0);
     var ty = toHome ? seat.y : seatY(seat, landX);
     if (Math.abs(landX - x0) < 24 && arm1.classList.contains('on')) {
       // Straight up or down: on the arm clamped to the top bar (his only grappling point, up or down), ease-out;
@@ -483,7 +537,7 @@
     });
     return best;
   }
-  function landAt(s, x) { return s.x !== undefined ? s.x : Math.max(s.left + 6, Math.min(Math.max(s.left + 6, s.right - cw() - 6), x)); }
+  function landAt(s, x) { return s.x !== undefined ? s.x : nearestClear(s, x); }
   var slipGen = 0;
   function loseFooting() {
     if (moveTok) moveTok.dead = true;                       // a roll along the box stops

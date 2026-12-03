@@ -36,7 +36,7 @@ export default {
     room: ['inbox', 'sheet', 'inv', 'del', 'bank', 'dash'],
     steps: [
       { t: 'Free first call', d: 'You walk us through the task as it’s done today: who types what, where, and how often.' },
-      { t: 'We map it and quote', d: 'A short written plan: what gets automated, where a person still confirms, and the price.' },
+      { t: 'We map it and quote', d: 'A short written plan: what gets automated, where a person still confirms, where the data is kept, and the price.' },
       { t: 'First automation running', d: 'We start with the step that wastes the most time, so you feel the difference early.' },
       { t: 'Connect the rest', d: 'Step by step, the other tools are linked up, tested with your real (copied) data.' },
       { t: 'Looked after', d: 'We keep an eye on it. If a supplier changes a format, we adjust it.' },
@@ -79,7 +79,7 @@ export default {
     room: ['inbox', 'sheet', 'inv', 'dash'],
     steps: [
       { t: 'Free first call', d: 'You show us how the work is done today: the spreadsheets, the forms, who does what.' },
-      { t: 'We map it and quote', d: 'A short written plan: the screens, who uses each one, what gets built first, and the price.' },
+      { t: 'We map it and quote', d: 'A short written plan: the screens, who uses each one, what gets built first, where the data is kept, and the price.' },
       { t: 'Built in stages', d: 'We build the screen you’ll use most first and put it in your hands early, then add the rest a piece at a time.' },
       { t: 'Your data moved across', d: 'What’s in your spreadsheets comes over, checked with you, so nobody starts from a blank screen.' },
       { t: 'Looked after', d: 'We keep it running and make the changes your business needs as it grows.' },
@@ -121,7 +121,7 @@ export default {
     story: 'A small wholesaler (fictional) ends every week with an evening in a spreadsheet: copying sales from the till, costs from the accounts package, and asking around for the figures that are missing. By the time the report is done, it’s out of date. With a dashboard, the same figures gather themselves overnight, and Monday starts with one page that shows the week.',
     steps: [
       { t: 'Free first call', d: 'Tell us which numbers you look for, and where you find them today.' },
-      { t: 'We map it and quote', d: 'A short written plan: the figures, where each one comes from, who sees what, and the price.' },
+      { t: 'We map it and quote', d: 'A short written plan: the figures, where each one comes from, who sees what, where the data is kept, and the price.' },
       { t: 'The first page goes live', d: 'We start with the figures you check most, so the page earns its keep from the first stage.' },
       { t: 'Add the rest', d: 'More sources and views, one at a time, each checked against your own figures.' },
       { t: 'Looked after', d: 'We keep the figures flowing. If a tool you use changes, we adjust it.' },
@@ -145,8 +145,8 @@ export default {
   },
   websites: {
     h1: 'Websites for small businesses in Ireland',
-    lead: 'We build fast, clear websites that tell people what you do, where you are and how to reach you, on any phone. Built to load as fast as what you need allows, and to be found on Google.',
-    seoDescription: 'Fast, clear websites for small businesses in Ireland: what you do, where you are and how to reach you, on any phone. Built to be found on Google.',
+    lead: 'We build fast, clear websites that tell people what you do, where you are and how to reach you, on any phone. Built to load as fast as the job allows, and to be found on Google and other major search engines.',
+    seoDescription: 'Fast, clear websites for small businesses in Ireland, on any phone, built to be found on Google and other major search engines.',
     bandTip: 'Open for business, even at 3 a.m.',
     what: [
       'For most local businesses, the website is the first thing a new customer sees: usually on a phone, often in a hurry. If it’s slow, hard to read or out of date, they go back to Google and pick the next one.',
@@ -155,7 +155,7 @@ export default {
     get: [
       'A site that loads fast on any phone, tablet or computer',
       'Call, directions and contact one tap away',
-      'Set up to be found on Google, including your Google Business Profile for local searches',
+      'Set up to be found on Google and other major search engines, including your Google Business Profile and Bing Places listing for local searches',
       'Plain, clear pages that answer what your customers ask',
       'Yours: the domain, the content and the accounts',
     ],
@@ -165,18 +165,18 @@ export default {
       { t: 'A restaurant with its menu in a PDF', d: 'Menu, opening hours and a booking link, readable on a phone in one tap.' },
       { t: 'A shop with a site nobody has touched since 2019', d: 'A fresh site that loads fast and shows today’s hours and offers.' },
     ],
-    story: 'A small hardware shop (fictional) has a website built years ago. It takes eight seconds to load on a phone, still shows last year’s opening hours, and the phone number is a picture you can’t tap. People searching for a hardware shop nearby give up and go elsewhere. The new site loads in under a second, puts Call and Directions at the top and shows today’s hours, so the people who find it are the people who call.',
+    story: 'A small hardware shop (fictional) has a website built years ago. It takes eight seconds to load on a phone, still shows its opening hours from 2019, and the phone number is a picture you can’t tap. People searching for a hardware shop nearby give up and go elsewhere. The new site loads in under a second, puts Call and Directions at the top and shows today’s hours, so the people who find it are the people who call.',
     steps: [
       { t: 'Free first call', d: 'Tell us who your customers are and what they ask before they buy.' },
-      { t: 'We map it and quote', d: 'A short written plan: the pages, what each one says, how people will find you, and the price.' },
+      { t: 'We map it and quote', d: 'A short written plan: the pages, what each one says, how people will find you, where it’s hosted, and the price.' },
       { t: 'A first version to try', d: 'You try it on your own phone early, and we change it until it’s right.' },
-      { t: 'Live and found', d: 'We put it online, connect your domain, set up the basics Google looks for, and set up your Google Business Profile, so you show up on Maps and in local searches.' },
+      { t: 'Live and found', d: 'We put it online, connect your domain, set up the basics search engines look for, and set up your Google Business Profile and Bing Places listing, so you show up on Google Maps, Bing Maps and in local searches.' },
       { t: 'Looked after', d: 'We keep it fast and secure, and make changes when your business changes.' },
     ],
     faqH: 'Questions about websites',
     faqs: [
       { q: 'How long does a website take?', a: 'It depends on how many pages you need. The written quote sets out what comes when, and you see a first version early.' },
-      { q: 'Will it show up on Google?', a: 'Every site gets the basics Google looks for: fast pages, clear headings, your location and services spelled out, and a sitemap. We also set up your Google Business Profile, which is what puts you on Maps. Nobody can honestly promise the top spot, but a fast, clear site gives you the best start.' },
+      { q: 'Will it show up on Google?', a: 'Every site gets the basics search engines look for: fast pages, clear headings, your location and services spelled out, and a sitemap. We also set up your Google Business Profile, which is what puts you on Google Maps, and your Bing Places listing for Bing Maps. Nobody can honestly promise the top spot, but a fast, clear site gives you the best start.' },
       { q: 'I already have a website. Can you fix it instead?', a: 'Sometimes, yes. We’ll look at what you have on the first call and tell you honestly whether it’s worth fixing or quicker to start again.' },
       { q: 'Who owns the website, and where is it hosted?', a: 'You do: the domain, the content and the accounts are in your name, so they’re yours to keep. If it’s built on a platform (an online shop, say), the written plan says what moves with you if you ever leave it. Where it’s hosted depends on your budget, the size of the site and what it needs to do. The written plan recommends a host, says where it is and what it costs, before anything is set up. In the EU wherever we can. If the service we propose for the job keeps data outside the EU (a shop platform, for example), the written plan says so before you decide: where the data goes, why, and the legal safeguard.' },
       { q: 'Can I update it myself?', a: 'It depends on the site. Simple changes like opening hours, prices or photos can go in a small settings panel you manage yourself. Anything bigger goes through us, or whoever you choose for the job: it’s your site, so you’re never tied to us. The written plan says which is which for yours.' },
@@ -184,7 +184,7 @@ export default {
     ],
     side: { t: 'Is your website costing you calls?', d: 'Send us the link. The first call is free.' },
     screens: {
-      before: { label: 'Before', text: '<span class="dim">yourbusiness.ie</span>\n<span class="amb">loading… 8.4 s</span>\n\nWelcome to our website!\n<span class="dim">(last updated 2019)</span>' },
+      before: { label: 'Before', text: '<span class="dim">yourbusiness.ie</span>\n<span class="amb">loading… 8.4 s</span>\n\nWelcome to our website!\n<span class="dim">(last updated 2019)</span>\n<span class="dim">Call: [ phone.jpg ]</span>' },
       after: { label: 'After', text: '<span class="dim">yourbusiness.ie</span>\nLoaded in 0.9 s\n\n<span class="hz">[ Call us ]  [ Directions ]</span>\nOpen today 9–6' },
     },
     related: ['custom-software', 'cloud-it-consulting', 'ai-data'],
@@ -214,7 +214,7 @@ export default {
     story: 'A small accountancy office (fictional) runs on a shared email login, an old PC in the back room and passwords on a sticky note. The last backup ran 214 days ago, and nobody noticed. After the work, each person has their own account with two-step sign-in, files live in the cloud with nightly backups in the EU, and the sticky note is gone.',
     steps: [
       { t: 'Free first call', d: 'Tell us what you use, what worries you, and what you pay for.' },
-      { t: 'We map it and quote', d: 'A short written plan: what we’ll check, what we’d change first, and the price.' },
+      { t: 'We map it and quote', d: 'A short written plan: what we’ll check, what we’d change first, where the data will be kept, and the price.' },
       { t: 'The risky things first', d: 'Backups, sign-ins and shared passwords come first, because they hurt most when they go wrong.' },
       { t: 'Move and tidy', d: 'Files, email and subscriptions moved or trimmed step by step, while work carries on.' },
       { t: 'Looked after', d: 'We keep an eye on backups, updates and sign-ins, on a monthly plan or simply when you need us.' },
@@ -260,7 +260,7 @@ export default {
     story: 'A small farm shop (fictional) gets around two hundred emails a week, and most ask the same few things: do you deliver to Moate, are you open on Sunday, can I order for Friday. Answering them takes an afternoon. With an assistant drafting replies from the shop’s own answers, most are ready after a quick look, and the few that need a person stand out at the top. Nothing goes out without someone reading it.',
     steps: [
       { t: 'Free first call', d: 'Tell us which job eats the most time, and show us a few real examples.' },
-      { t: 'We map it and quote', d: 'A short written plan: the job, what the AI does, where a person checks, what it costs to run, and the price.' },
+      { t: 'We map it and quote', d: 'A short written plan: the job, what the AI does, where a person checks, where the data is kept, what it costs to run, and the price.' },
       { t: 'A small trial', d: 'We try it on copies of your real examples first, so you see how well it does before you rely on it.' },
       { t: 'Into daily use', d: 'It goes live with a person approving its work, and we fine-tune it as you use it.' },
       { t: 'Looked after', d: 'We keep an eye on its quality and adjust it as your business changes.' },

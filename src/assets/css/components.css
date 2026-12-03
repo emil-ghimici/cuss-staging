@@ -152,6 +152,15 @@ html.still .cursor{animation:none}
   .g3{grid-template-columns:repeat(2,minmax(0,1fr))}
   .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
+/* Three cards at two columns: the lone third takes the whole row, never an empty cell beside it (2026-12-03,
+   checked by scripts/dev/grid-holes.mjs). A work card laid out that wide would blow its screenshot up, so on that
+   row it lies sideways: the picture on the left half, its text on the right. */
+@media (min-width: 761px) and (max-width: 1060px){
+  .g3 > :last-child:nth-child(odd){grid-column:1 / -1}
+  .g3 > :last-child:nth-child(odd) > .work{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--space-5);align-content:start}
+  .g3 > :last-child:nth-child(odd) > .work > .bezel{grid-column:1;grid-row:1 / span 4;margin:0;align-self:start}
+  .g3 > :last-child:nth-child(odd) > .work > :not(.bezel){grid-column:2;justify-self:start}
+}
 @media (max-width: 760px){
   .g2,.g3,.g4,.steps{grid-template-columns:1fr}
   .grid{gap:var(--space-4)}
