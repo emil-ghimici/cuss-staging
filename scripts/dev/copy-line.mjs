@@ -7,6 +7,10 @@
 // find at least one copy button on a page that has the contact block.
 //  - values stacked one under another (the footer's email and phone): their copy buttons share one left edge
 //    (2026-12-03; its planted break is a 24 px shift of the second button, and the site as it was, 6dd468d, fails).
+//  - field by field (2026-12-04): "Copy the subject" sits right before "Copy the message" in that row (above it, or
+//    beside it where the row is wide), and clicking them copies the subject alone and the body alone (no "To:" or
+//    "Subject:" lines). Its planted break moves the subject button after the message; the site as it was, d9a57aa,
+//    fails the copied-text check.
 // Allowed on purpose: the bakery website demo's "Copy" (its 32-character address can't share a line with a 48 px
 // button at 360 px; "Email us | Copy" is a labelled pair right under the address).
 import { spawn } from 'node:child_process';
@@ -29,8 +33,23 @@ function probe(plant) {
     const li = document.querySelector('.ftr [data-copy-value]'); if (li) { li.parentElement.style.display = 'block'; li.previousElementSibling.style.display = 'block'; } // block layout: works for flex and grid rows alike
     const ld = document.querySelector('.addr-copy .lead-in'); if (ld) ld.style.flexBasis = '100%';
     const sb = document.querySelectorAll('.ftr .ftr-copy [data-copy-value]')[1]; if (sb) sb.style.marginLeft = '24px';
+    const sj = document.querySelector('[data-copy="subject"]'), mg = document.querySelector('[data-copy="message"]'); if (sj && mg) mg.after(sj);
   }
   const out = []; let seen = 0;
+  // Field by field: each button copies its own field only (the clipboard is caught, so nothing reaches the system's)
+  if (!plant) document.querySelectorAll('.contact-grid').forEach((g) => {
+    const got = {}; const cb = navigator.clipboard; const real = cb && cb.writeText;
+    if (cb) cb.writeText = (t) => { got.t = t; return Promise.resolve(); };
+    for (const what of ['subject', 'message']) {
+      const b = g.querySelector(`[data-copy="${what}"]`);
+      if (!b) { out.push(`no "Copy the ${what}" button`); continue; }
+      got.t = null; b.click();
+      if (got.t == null) out.push(`"Copy the ${what}" copied nothing the check could see`);
+      else if (/^(To|Subject):/m.test(got.t)) out.push(`"Copy the ${what}" copies the To or Subject line`);
+      else if (what === 'subject' && !/^Enquiry: /.test(got.t)) out.push(`"Copy the subject" copies "${got.t.slice(0, 40)}"`);
+    }
+    if (cb) cb.writeText = real;
+  });
   // Values stacked one under another have their copy buttons in one column (2026-12-03): the footer's email and phone
   document.querySelectorAll('.ftr ul').forEach((ul) => {
     const bs = [...ul.querySelectorAll('[data-copy-value]')].filter((b) => b.getBoundingClientRect().width);
@@ -59,6 +78,12 @@ function probe(plant) {
       if (!row || !row.contains(b)) out.push('"Copy the message" is not in the action row directly under the preview');
       return;
     }
+    if (b.getAttribute('data-copy') === 'subject') {
+      const m = b.closest('.contact-grid')?.querySelector('[data-copy="message"]');
+      const mr = m && m.getBoundingClientRect();
+      if (!m || b.nextElementSibling !== m || r.top > mr.top + 1) out.push('"Copy the subject" is not right before "Copy the message" in the action row');
+      return;
+    }
     const v = b.parentElement.querySelector('strong, .addr');
     if (!v) { out.push(`"${b.getAttribute('aria-label') || b.textContent.trim()}" has no value beside it`); return; }
     const vr = v.getBoundingClientRect(); const mid = vr.top + vr.height / 2;
@@ -66,7 +91,7 @@ function probe(plant) {
   });
   return { seen, out };
 }
-let fails = 0, plantedOk = true, sawAny = false, leadCaught = false, ftrCaught = false, stackCaught = false;
+let fails = 0, plantedOk = true, sawAny = false, leadCaught = false, ftrCaught = false, stackCaught = false, subjCaught = false;
 for (const width of [360, 375, 768, 1024, 1280, 1440, 1920]) {
   await send('Emulation.setDeviceMetricsOverride', { width, height: 900, deviceScaleFactor: 1, mobile: width < 768 });
   for (const [k, p] of paths.entries()) {
@@ -81,6 +106,7 @@ for (const width of [360, 375, 768, 1024, 1280, 1440, 1920]) {
       if (pl.out.some((t) => t.includes("sits above"))) leadCaught = true;
       if (pl.out.some((t) => t.includes("phone number") || t.includes("Copy the email"))) ftrCaught = true;
       if (pl.out.some((t) => t.includes('one column'))) stackCaught = true;
+      if (pl.out.some((t) => t.includes('Copy the subject'))) subjCaught = true;
     }
   }
 }
@@ -88,5 +114,6 @@ if (!plantedOk) { console.log('The check missed a planted break: it is not looki
 if (!leadCaught) { console.log("The planted lead-in break was never caught at any width: the lead-in check is not looking."); fails++; }
 if (!ftrCaught) { console.log("The planted footer break was never caught: the footer is not being checked."); fails++; }
 if (!stackCaught) { console.log("The planted column break in the footer was never caught: the column check is not looking."); fails++; }
+if (!subjCaught) { console.log('The planted subject-button break was never caught: the field-by-field check is not looking.'); fails++; }
 if (!sawAny) { console.log('No copy button found on any page: the check is not looking.'); fails++; }
 ws.close(); chrome.kill(); process.exit(fails ? 1 : 0);

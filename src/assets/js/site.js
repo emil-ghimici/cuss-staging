@@ -143,10 +143,15 @@
   function list(a) { return a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1]; }
   // The email's body, written once (2026-12-03): the build reads this very function (src/_lib/compose.js) for the
   // first frame and the no-script link. The sign-off is left out when the visitor's own text already ends with a
-  // thank-you ("Thanks!", "thank you", "Many thanks."), so it's never said twice.
+  // thank-you ("Thanks!", "thank you", "Many thanks."), so it's never said twice. The same at the top (2026-12-04): when
+  // their text opens with a greeting ("Hello", "Hi team!", "Good morning, I'd like…"), that greeting opens the email,
+  // as typed, in place of "Hi CuSS,". A greeting with no comma, "!", full stop or line break after it ("Hello I would
+  // like…") is left alone: guessing where it ends could cut their own sentence.
   function mailBody(ask, biz, more) {
     var thanked = /\b(thanks|thank you|thanks a million|many thanks|cheers)\W*$/i.test(more);
-    return 'Hi CuSS,\n\n' + ask + '\n' + (biz ? 'Our business: ' + biz + '\n' : '') + (more ? '\n' + more + '\n' : '') + (thanked ? '' : '\nThanks!');
+    var open = 'Hi CuSS,', g = /^(?:hi|hello|hey|hiya|howya|dear|good (?:morning|afternoon|evening)|greetings)\b(?:[ \t]+(?:there|all|everyone|team|folks|cuss(?: team)?|crew|[a-z][\w’'-]*))?(?:[ \t]*[,!.]|[ \t]*(?=\n|$))/i.exec(more);
+    if (g) { open = g[0].trim(); more = more.slice(g[0].length).replace(/^\s+/, ''); }
+    return open + '\n\n' + ask + '\n' + (biz ? 'Our business: ' + biz + '\n' : '') + (more ? '\n' + more + '\n' : '') + (thanked ? '' : '\nThanks!');
   }
   function esc(s) { return s.replace(/[&<>]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]; }); }
   function copyText(t) {
@@ -164,7 +169,7 @@
     var grid = f.closest('.contact-grid'), to = f.getAttribute('data-to');
     var asked = need && $$('input[name="need"]', f).filter(function (i) { return i.value === need || i.getAttribute('data-was') === need; })[0];
     if (asked) { $$('input[name="need"]', f).forEach(function (i) { i.checked = i === asked; }); }
-    var out = $('[data-preview]', grid), send = $('[data-send]', grid), text = '';
+    var out = $('[data-preview]', grid), send = $('[data-send]', grid), text = '', subject = '';
     function upd() {
       var picked = $$('input[name="need"]:checked', f);
       var wants = picked.filter(function (i) { return !i.hasAttribute('data-unsure'); });
@@ -174,13 +179,18 @@
         ? 'We’d like to talk about ' + list(wants.map(function (i) { return i.getAttribute('data-phrase'); })) + '.' + (unsure ? ' We’re not sure yet exactly what we need.' : '')
         : 'We’re not sure yet what we need, and would like some advice.';
       var body = mailBody(ask, f.elements.biz.value.trim(), f.elements.more.value.trim());
-      text = 'To: ' + to + '\nSubject: ' + subj + '\n\n' + body;
+      text = body; subject = subj;   // copied field by field (2026-12-04): the body alone, the subject on its own button
       out.innerHTML = '<span class="k">To:</span> ' + esc(to) + '\n<span class="k">Subject:</span> ' + esc(subj) + '\n\n' + esc(body) + (reduced ? '' : '<span class="cursor"></span>');
       send.href = 'mailto:' + to + '?subject=' + encodeURIComponent(subj) + '&body=' + encodeURIComponent(body);
     }
-    // "Copy the message" says the result in its own label until the message changes (2026-12-02), so nothing moves
-    var msgLbl = $('[data-copy-lbl]', grid);
-    function changed() { upd(); if (msgLbl) msgLbl.textContent = 'Copy the message'; }
+    // "Copy the message" and "Copy the subject" say the result in their own labels until what they copy changes
+    // (2026-12-02; the subject 2026-12-04), so nothing moves
+    var lbls = { message: $('[data-copy-lbl="message"]', grid), subject: $('[data-copy-lbl="subject"]', grid) };
+    function changed() {
+      var was = { message: text, subject: subject }; upd();
+      if (lbls.message && text !== was.message) lbls.message.textContent = 'Copy the message';
+      if (lbls.subject && subject !== was.subject) lbls.subject.textContent = 'Copy the subject';
+    }
     f.addEventListener('input', changed);
     f.addEventListener('change', changed);
     upd();
@@ -188,14 +198,14 @@
       var what = b.getAttribute('data-copy'), done = $('[data-copied="' + what + '"]', grid), timer = 0;
       // The address's result shows in the lead-in's place for 2.5 s (2026-12-03); it's short, so the line keeps its width
       var say = function (t) {
-        if (what === 'message' && msgLbl) { msgLbl.textContent = t; return; }
+        if (lbls[what]) { lbls[what].textContent = t; return; }
         if (!done) return;
         done.textContent = t; done.parentNode.classList.add('copied');
         clearTimeout(timer); timer = setTimeout(function () { done.parentNode.classList.remove('copied'); done.textContent = ''; }, 2500);
       };
       b.addEventListener('click', function () {
-        copyText(what === 'address' ? to : text).then(function () {
-          say(what === 'address' ? 'Address copied ✓' : 'Message copied');
+        copyText(what === 'address' ? to : what === 'subject' ? subject : text).then(function () {
+          say(what === 'address' ? 'Address copied ✓' : what === 'subject' ? 'Subject copied' : 'Message copied');
         }, function () { say(what === 'address' ? 'Copy failed. Select it.' : 'Couldn’t copy. Select it above.'); });
       });
     });

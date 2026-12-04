@@ -45,9 +45,25 @@ function signOffBreaks(fn) {
     return own !== want;
   }).map(([m]) => JSON.stringify(m));
 }
+// Build check (2026-12-04): the greeting is said exactly once. Their own greeting opens the email as typed, in place of
+// "Hi CuSS,", and their text goes on without it; with no greeting, "Hi CuSS," stays. Its planted break is the body as
+// it was before 2026-12-04 (thank-you handled, greeting always added), which must fail it.
+const GREET = /^(hi|hello|hey|hiya|howya|dear|good (morning|afternoon|evening)|greetings)\b/gim;
+function greetingBreaks(fn) {
+  const cases = [['Hello\nI would like to learn more', 'Hello'], ['Hello, I’d like a quote.', 'Hello,'], ['Hi team!\nA quote, please.', 'Hi team!'],
+    ['Good morning. We bake bread.', 'Good morning.'], ['See you soon.', 'Hi CuSS,'], ['', 'Hi CuSS,']];
+  return cases.filter(([more, want]) => {
+    const b = fn('Ask.', '', more);
+    return b.split('\n')[0] !== want || (b.match(GREET) || []).length !== 1;
+  }).map(([m]) => JSON.stringify(m));
+}
 export function checkMailBody() {
   const old = (ask, biz, more) => 'Hi CuSS,\n\n' + ask + '\n' + (biz ? 'Our business: ' + biz + '\n' : '') + (more ? '\n' + more + '\n' : '') + '\nThanks!';
   if (!signOffBreaks(old).length) throw new Error('Compose: the sign-off check missed its planted break (the old body): it is not looking.');
   const bad = signOffBreaks(mailBody);
   if (bad.length) throw new Error('Compose: the sign-off is doubled or missing for: ' + bad.join(', '));
+  const before = (ask, biz, more) => old(ask, biz, more).replace(/\nThanks!$/, /\b(thanks|thank you|cheers)\W*$/i.test(more) ? '' : '\nThanks!');
+  if (!greetingBreaks(before).length) throw new Error('Compose: the greeting check missed its planted break (the body before 2026-12-04): it is not looking.');
+  const twice = greetingBreaks(mailBody);
+  if (twice.length) throw new Error('Compose: the greeting is doubled or missing for: ' + twice.join(', '));
 }

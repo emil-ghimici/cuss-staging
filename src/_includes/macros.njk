@@ -49,9 +49,11 @@
 <span class="k">Subject:</span> {{ mail.subject }}
 
 {{ mail.body }}</pre><span class="label">Your email, ready to send</span></div>
-    {#- Both actions on the preview sit right under it (2026-12-02): half each where both labels fit on one line,
-        otherwise stacked. "Copy the message" says the result in its own label, so nothing below it moves. #}
-    <div class="send-row"><a class="btn btn-contact bv-md" data-send href="{{ mail.href }}">{% icon "mail" %}Open email to send</a><button class="btn btn-hdr bv-md js-only" type="button" data-copy="message" aria-live="polite">{% icon "copy" %}<span data-copy-lbl>Copy the message</span></button></div>
+    {#- The actions on the preview sit right under it (2026-12-02). Field by field for a mail app's form (2026-12-04):
+        the address has its own button below, "Copy the subject" copies the subject and "Copy the message" the body
+        alone. Stacked on phones; where wide, "Open email to send" takes the row on top (it replaces copying) and the
+        two copy buttons share the row below, half each. Each says the result in its own label, so nothing moves. #}
+    <div class="send-row"><a class="btn btn-contact bv-md" data-send href="{{ mail.href }}">{% icon "mail" %}Open email to send</a><button class="btn btn-hdr bv-md js-only" type="button" data-copy="subject" aria-live="polite">{% icon "copy" %}<span data-copy-lbl="subject">Copy the subject</span></button><button class="btn btn-hdr bv-md js-only" type="button" data-copy="message" aria-live="polite">{% icon "copy" %}<span data-copy-lbl="message">Copy the message</span></button></div>
     {%- if site.assistantLive %}
     {#- The off-duty line swaps in when CREW's status file says so (site.js). The hidden copy holds the longest
         off-duty line, so the paragraph keeps its height at every width whichever line shows. #}
