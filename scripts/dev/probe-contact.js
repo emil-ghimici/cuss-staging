@@ -10,7 +10,7 @@
   await sleep(6000); st('start');
   for (let y of [40, 80, 160, 260, 380, 520, 700]) { scrollTo(0, y); await sleep(1600); st('scrollY ' + scrollY); }
   scrollTo(0, 120); await sleep(1600); st('back to 120');
-  document.querySelector('input[value="A website"]').click(); await sleep(300); log.push('ticked a chip: typing=' + crew.classList.contains('typing'));
+  document.querySelector('.crt ~ * input[type=checkbox], form input[type=checkbox]').click(); await sleep(300); log.push('ticked a chip: typing=' + crew.classList.contains('typing'));
   scrollTo(0, 0); await sleep(2000); st('top');
   return log.join('\n');
 })()

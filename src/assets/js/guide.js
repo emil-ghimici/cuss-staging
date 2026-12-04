@@ -47,6 +47,7 @@
   };
   // Boxes he sits on, junk strips included (the footer's valve is on every page). A page with a job of its own
   // narrows them to that job (Contact: only the CRT preview; Work: the work cards), and the valve isn't one there.
+  // About narrows them too, but keeps the valve ([data-crew-stop], 2026-12-04). Checked by scripts/dev/crew-valve.mjs.
   var PERCHES = doc.body.getAttribute('data-crew-perches') || '.info, .card, .steps li, .vsteps li, .faq details, .crt, .mon, [data-crew-stop]';
 
   function hh() { return hdr.offsetHeight; }
@@ -413,7 +414,23 @@
     var go = wantX !== undefined && Math.abs(wantX - x) > 4 && !reduced
       ? sleep(arm1.classList.contains('on') ? RETRACT_MS + 30 : 0).then(function () { return perch === el ? roll(wantX - x) : null; })
       : Promise.resolve();
-    return go;
+    return go.then(function () { if (!reduced) setTimeout(function () { onToStrip(el); }, VISIT_MS); });
+  }
+  // A strip below him on screen with its job waiting calls him on, once he's sat on a box for a moment (2026-12-04):
+  // the box nearest him wins when he comes down, and on a phone the last card is still in view above the footer's
+  // valve, so the valve would wait for ever. The card keeps its visit; the job comes next.
+  var VISIT_MS = 2500;
+  function onToStrip(el) {
+    if (perch !== el || mode !== 'perch' || scrolling || touching || carry) return;
+    var b = el.getBoundingClientRect(), sj = null;
+    candidates().forEach(function (s) {
+      var k = s.el.getAttribute('data-crew-stop');
+      if (k && !done[k] && s.top > b.top && (!sj || s.top < sj.top)) sj = s;
+    });
+    if (!sj) return;
+    var p = crewEl.getBoundingClientRect();
+    putFixed(p.left, p.top);
+    rappelTo(sj);
   }
   // Rolling along the top of a box (part of the page, so it rides with it): about 90 px a second, tracks turning
   var ROLL_PX_S = 90;
