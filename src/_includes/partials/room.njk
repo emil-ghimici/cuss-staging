@@ -2,12 +2,10 @@
     screen. CREW lands on the pavement, opens the shutter, checks the six old screens, pulls the shutter down, works
     behind it (sparks, welding light), and it lifts on one big screen running the order through, tables and chairs
     in the freed space. The visitor confirms the last step. Without JavaScript (and with reduced motion) the shop
-    shows open on the old screens. Set `roomKeys` to show only some screens (service pages), `roomCaption` for a
-    caption that counts only those, `shopChip` for the Contact chip the closing button ticks. The street, shutter, sparks and CREW are decoration; the screens' text,
+    shows open on the old screens. Home only: the service pages show still before/after screens instead (2026-12-04). The street, shutter, sparks and CREW are decoration; the screens' text,
     the caption and the buttons are real. -#}
-{%- set keys = roomKeys or ['inbox', 'sheet', 'inv', 'del', 'bank', 'dash'] %}
-<div class="shop n{{ keys.length }}{% if roomKeys %} mini{% endif %}" data-shop data-keys="{{ keys | join(' ') }}">
-  {%- if roomKeys %}<span class="mono room-tag">Demo · fictional business</span>{% endif %}
+{%- set keys = ['inbox', 'sheet', 'inv', 'del', 'bank', 'dash'] %}
+<div class="shop n{{ keys.length }}" data-shop data-keys="{{ keys | join(' ') }}">
   <div class="shop-unit">
   <div class="shop-pic">
     <svg class="shop-art street d" viewBox="0 0 1200 660" aria-hidden="true" focusable="false">
@@ -64,14 +62,14 @@
     <div class="crew shop-crew" aria-hidden="true"></div>{#- his drawing is copied in by room.js: he only appears with it #}
   </div>
   <div class="shop-strip">
-    <p class="caption" aria-live="polite">{{ roomCaption or room.caption }}</p>
+    <p class="caption" aria-live="polite">{{ room.caption }}</p>
     <div class="acts" hidden>
       <button class="btn bv-md" data-act="skip" type="button" hidden>Skip ahead</button>
       <button class="btn bv-md" data-act="finish" type="button" hidden>Show the finished shop</button>
       <button class="btn btn-signal bv-md" data-act="confirm" type="button" hidden>{% icon "check" %}Confirm and send</button>
       <button class="btn bv-md" data-act="yes" type="button" hidden>Yes</button>
       <button class="btn bv-md" data-act="again" type="button" hidden>Show me again</button>
-      <a class="btn btn-contact bv-md" data-act="talk" href="/contact/?need={{ (shopChip or 'Automation') | urlencode }}" hidden>Talk to us about yours</a>
+      <a class="btn btn-contact bv-md" data-act="talk" href="/contact/?need={{ 'Automation' | urlencode }}" hidden>Talk to us about yours</a>
     </div>
   </div>
   </div>

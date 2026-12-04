@@ -10,8 +10,8 @@ export default {
     crumbs: (d) => [{ name: 'Home', url: '/' }, { name: 'Services', url: '/#services', ld: false }, { name: d.service.name }],
     // Placeholder FAQs never reach the structured data
     faqs: (d) => d.serviceContent[d.service.slug].faqs || null,
-    scripts: (d) => (d.serviceContent[d.service.slug].room ? ['room', 'band'] : ['band']),
-    css: () => ['room', 'bands'],
+    scripts: () => ['band'],
+    css: () => ['bands'],
     ogTitle: (d) => d.serviceContent[d.service.slug].h1,
   },
 };

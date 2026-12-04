@@ -7,7 +7,8 @@
 // is kept is in the written plan before anything is set up; in the EU wherever we can, and if the service we propose
 // keeps data outside the EU (a shop platform), the plan says where, why and the legal safeguard before the client
 // decides. Not every build runs on one provider. The practice behind it: CuSS-project-rules.md, rules D1–D4 (D2).
-// story: the one-paragraph story beside the before/after screens (pages without the Control room).
+// screens and story: the before/after screens and the one-paragraph story under them, on every service page (Automation
+// and Custom web apps showed the Control room until 2026-12-04: a long animation that tired by the third viewing).
 // H1s and titles follow the README pattern "<Service> for small businesses in Ireland".
 // bandTip: CREW's band tip line (README section 7, approved 2026-11-17).
 export default {
@@ -31,8 +32,12 @@ export default {
       { t: 'A gym tracking memberships in a spreadsheet', d: 'Renewals, reminders and failed payments handled without anyone watching a sheet.' },
       { t: 'A pharmacy re-keying supplier invoices', d: 'Invoices read, checked and filed, with a person confirming anything unusual.' },
     ],
-    exampleLead: 'A small bakery (fictional) takes wholesale orders by email. Here is the same order before and after.',
-    room: ['inbox', 'sheet', 'inv', 'del', 'bank', 'dash'],
+    // Before/after screens: illustrative only (labelled Example), agreed with the user 2026-12-03
+    screens: {
+      before: { label: 'Before', text: '<span class="dim">ORDER #1042 · Café on Main St</span>\nTyped into the spreadsheet ✎\nTyped into the invoice ✎\nTyped into the courier site ✎\n<span class="amb">40 × sourdouhg</span>' },
+      after: { label: 'After', text: '<span class="dim">ORDER #1042 · Café on Main St</span>\nStock reserved <span class="hz">✓</span>\nInvoice drafted <span class="hz">✓</span>\nDelivery booked <span class="hz">✓</span>\n<span class="amb">Waiting for you: Confirm</span>' },
+    },
+    story: 'A small bakery (fictional) takes wholesale orders by email. Every evening someone types each order into the stock spreadsheet, the invoice and the courier’s website: three copies, and one typo away from a wrong invoice. With the tools connected, the order is read once, stock, invoice and delivery are prepared on their own, and nothing goes out until a person presses Confirm.',
     steps: [
       { t: 'Free first call', d: 'You walk us through the task as it’s done today: who types what, where, and how often.' },
       { t: 'We map it and quote', d: 'A short written plan: what gets automated, where a person still confirms, where the data is kept, how support works, and the price.' },
@@ -74,10 +79,12 @@ export default {
       { t: 'A wholesaler tracking orders across three spreadsheets', d: 'One order list everyone works from, with stock updated as it goes.' },
       { t: 'A café whose roster lives in a WhatsApp group', d: 'Shifts, swaps and sick days in one place, with Irish working-time rules checked as you plan.' },
     ],
-    exampleLead: 'A small bakery (fictional) takes wholesale orders by email. Here is the same order, before and after it has one app to live in.',
-    room: ['inbox', 'sheet', 'inv', 'dash'],
-    // Without the delivery screen, three typed copies are in view: the email, the spreadsheet and the invoice.
-    roomCaption: 'Typed three times. One typo away from a wrong invoice.',
+    // Before/after screens: illustrative only (labelled Example), agreed with the user 2026-12-03
+    screens: {
+      before: { label: 'Before', text: '<span class="dim">orders_2026.xlsx</span> <span class="amb">(open by Mary)</span>\nstock_FINAL_v3.xlsx\nWhatsApp: “is Thursday’s order packed??”\n<span class="amb">Who’s doing what? Ask around.</span>' },
+      after: { label: 'After', text: '<span class="dim">TODAY · 12 orders</span>\nPacking  4  Mary\nReady    6\nOut      2  Van 2\n<span class="hz">Everyone sees the same list</span>' },
+    },
+    story: 'A small bakery (fictional) runs its wholesale orders across two spreadsheets and a WhatsApp group. Only one person can edit the order sheet at a time, and finding out whether Thursday’s order is packed means asking around. With one app, everyone works from the same order list, each person gets the screen they need, and where every order stands is plain to see.',
     steps: [
       { t: 'Free first call', d: 'You show us how the work is done today: the spreadsheets, the forms, who does what.' },
       { t: 'We map it and quote', d: 'A short written plan: the screens, who uses each one, what gets built first, where the data is kept, how support works, and the price.' },

@@ -51,18 +51,12 @@ section: services
 
       <section id="example" aria-labelledby="ex-h">
         <h2 id="ex-h">A worked example</h2>
-        {%- if sc.room %}
-        {%- if sc.exampleLead %}<p class="measure muted">{{ sc.exampleLead }}</p>{% else %}{{ ph('one line setting up the example') }}{% endif %}
-        {%- set roomKeys = sc.room %}{% set shopChip = service.chip %}{% set roomCaption = sc.roomCaption %}
-        {% include "partials/room.njk" %}
-        {%- else %}
         <div class="pair" role="group" aria-label="Example: before and after">
           {%- for k in ['before', 'after'] %}{% set scr = sc.screens[k] %}
           <figure class="mon bv-md"><pre class="scr">{{ scr.text | safe }}</pre><figcaption class="label">Example · {{ scr.label }}</figcaption><span class="led2" aria-hidden="true"></span></figure>
           {%- endfor %}
         </div>
         {%- if sc.story %}<p class="measure muted">{{ sc.story }}</p>{% else %}{{ ph('a one-paragraph story of the example') }}{% endif %}
-        {%- endif %}
       </section>
 
       <section id="how" aria-labelledby="how-h">
