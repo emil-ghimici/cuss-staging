@@ -9,7 +9,7 @@
 // decides. Not every build runs on one provider. The practice behind it: CuSS-project-rules.md, rules D1–D4 (D2).
 // 2026-12-04 (rules 3, 9, D4): a fixed price for the job in every quote and cost answer; support "and what it costs";
 // Cloud & IT support on a fixed monthly plan or job by job at a written price; the AI & data answers no longer name or
-// hint at the AI service a job runs on (named if the client asks).
+// hint at the AI service a job runs on (named on request only where personal data goes through it; the data processing agreement names it anyway).
 // screens and story: the before/after screens and the one-paragraph story under them, on every service page (Automation
 // and Custom web apps showed the Control room until 2026-12-04: a long animation that tired by the third viewing).
 // H1s and titles follow the README pattern "<Service> for small businesses in Ireland".
@@ -281,7 +281,7 @@ export default {
       { q: 'Will AI send things to my customers on its own?', a: 'Not unless you want it to. We set it up to draft and suggest, and a person approves anything that goes out.' },
       { q: 'Do I need lots of data to start?', a: 'No. Jobs like drafting replies or reading forms work from a handful of examples. Bigger analysis needs more history, and the first call tells you which yours is.' },
       { q: 'Who are your partners?', a: 'Specialists in data and machine learning we’ve worked with and trust, brought in for the bigger projects. You deal with us throughout, and the written plan says who else is involved.' },
-      { q: 'Is my data used to train AI models?', a: 'The written plan tells you before you decide. Where the work sends data to an outside service, it says which steps do, where the data is processed, and whether the provider may keep or reuse it, training included. Ask, and we’ll tell you which service it is. AI built into a platform or tool we set up for you (a shop platform’s assistant, say) is named in the plan, with whether it may learn from your data and whether it can be switched off. In the EU wherever we can. If the service we propose for the job keeps data outside the EU (a shop platform, for example), the written plan says so before you decide: where the data goes, why, and the legal safeguard.' },
+      { q: 'Is my data used to train AI models?', a: 'The written plan tells you before you decide. Where the work sends data to an outside service, it says which steps do, where the data is processed, and whether the provider may keep or reuse it, training included. Where your personal data, or your customers’ or staff’s, goes through a service, the data processing agreement we sign with you names it. AI built into a platform or tool we set up for you (a shop platform’s assistant, say) is named in the plan, with whether it may learn from your data and whether it can be switched off. In the EU wherever we can. If the service we propose for the job keeps data outside the EU (a shop platform, for example), the written plan says so before you decide: where the data goes, why, and the legal safeguard.' },
       { q: 'How much does it cost?', a: 'It depends on the job. The first call is free, and the written quote gives a fixed price for the build and sets out what it costs to run, before any work starts.' },
     ],
     side: { t: 'Got a job that repeats all day?', d: 'Show us a few examples. The first call is free.' },
