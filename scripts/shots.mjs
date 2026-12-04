@@ -1,7 +1,7 @@
 // Screenshots of the bakery demos for the Work cards (demo step 11b): npm run shots
 // Builds the site into a temporary folder, serves it, and drives headless Chrome over the DevTools protocol
 // (no packages). The clock is fixed at Thursday 10:30 Irish time; the CuSS bar and the demo notes are hidden (?shot);
-// nothing is moving. Each image is encoded with ffmpeg as AVIF and WebP at three widths, into src/assets/img/work/.
+// nothing is moving. Each image is encoded with ffmpeg as AVIF and WebP at four widths, into src/assets/img/work/.
 // The images are committed (not built in CI): rerun this whenever a demo changes.
 // Needs Chrome (CHROME=<path> to override) and ffmpeg with libaom-av1 and libwebp on the PATH.
 import { spawn, spawnSync } from 'node:child_process';
@@ -73,8 +73,9 @@ async function compose(desk, phone) {
 }
 function encode(png, name) {
   const src = path.join(TMP, name + '.png'); fs.writeFileSync(src, png);
-  // 960 (2026-12-04): a phone at 1.75–2× density needs about 660–720 px, so with only 640 and 1280 it took the 1280
-  for (const w of [1280, 960, 640]) {
+  // 960 and 720 (2026-12-04): a phone at 1.75–2× density needs about 660–720 px, so with only 640 and 1280 it took the
+  // 1280, and with 960 it still downloaded about 42 KB more than it shows; 960 stays for denser phones and tablets
+  for (const w of [1280, 960, 720, 640]) {
     const vf = `scale=${w}:-2:flags=lanczos`;
     const a = spawnSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', src, '-vf', vf + ',format=yuv420p', '-c:v', 'libaom-av1', '-still-picture', '1', '-crf', '30', '-cpu-used', '4', path.join(OUT, `${name}-${w}.avif`)]);
     const v = spawnSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', src, '-vf', vf, '-c:v', 'libwebp', '-quality', '80', path.join(OUT, `${name}-${w}.webp`)]);
