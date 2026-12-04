@@ -24,9 +24,11 @@ crumbs:
   </div>
   <section class="sec-tight" aria-label="Projects and demos" data-crew-tip="Real work, and a couple of labelled demos.">
     {#- Four cards, 2 × 2 on wide screens, one column on phones (demo step 11a) #}
+    {#- The first card with a picture is the largest thing on screen on a desktop: it loads at once (2026-12-04) #}
+    {%- set firstPic = (work | selectattr("img") | first).title %}
     <ul class="grid g2 plain">
       {%- for w in work %}
-      <li>{{ workCard(w, "h2") }}</li>
+      <li>{{ workCard(w, "h2", w.title == firstPic) }}</li>
       {%- endfor %}
     </ul>
   </section>

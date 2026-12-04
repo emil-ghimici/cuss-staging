@@ -11,6 +11,7 @@ import { checkMotionGuard } from './src/_lib/motion-guard.js';
 import { checkNameGuard } from './src/_lib/name-guard.js';
 import { checkCountGuard } from './src/_lib/count-guard.js';
 import { checkHoverGuard } from './src/_lib/hover-guard.js';
+import { checkDealGuard } from './src/_lib/deal-guard.js';
 import { count } from './src/_lib/count.js';
 import { transformSync } from 'esbuild';
 
@@ -92,9 +93,13 @@ export default function (cfg) {
 
   // Open Graph images: one per page, rendered after the build from each page's og:title (src/_lib/og.js)
   cfg.addFilter('ogSlug', ogSlug);
-  cfg.on('eleventy.after', async ({ dir, results }) => {
+  // `directories.output` is the folder this build writes to, --output included; `dir.output` is only the config value
+  // (_site), so a build into another folder got unminified scripts and no OG images, and rewrote _site (2026-12-04).
+  cfg.on('eleventy.after', async ({ directories, results }) => {
+    // Build check: no wording that invites negotiation or makes a concession sound routine (src/_lib/deal-guard.js)
+    checkDealGuard(results);
     // Minify the copied scripts in place (a build writes them; the dev server serves the source as it is)
-    const jsDir = `${dir.output}/assets/js`;
+    const jsDir = `${directories.output}/assets/js`;
     if (fs.existsSync(jsDir)) for (const f of fs.readdirSync(jsDir).filter((n) => n.endsWith('.js'))) {
       const p = `${jsDir}/${f}`;
       fs.writeFileSync(p, minifyJs(fs.readFileSync(p, 'utf8')));
@@ -110,7 +115,7 @@ export default function (cfg) {
       const eyebrow = url === '/' ? 'Athlone · Midlands · Ireland-wide' : url.startsWith('/services/') ? 'Service · Athlone, Ireland' : 'CuSS · Athlone, Ireland';
       return m && { slug: ogSlug(url), title: unesc(m[1]), eyebrow };
     }).filter(Boolean);
-    await writeOgImages(dir.output, pages);
+    await writeOgImages(directories.output, pages);
   });
 }
 

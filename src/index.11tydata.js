@@ -14,9 +14,9 @@ export default {
   ],
   howSteps: [
     { t: 'Free first call', d: 'Tell us how things work today. We listen first.' },
-    { t: 'Written quote', d: 'A clear price and plan on paper before any work starts.' },
+    { t: 'Written quote', d: 'A fixed price and plan in writing, before any work starts.' },
     { t: 'Built in small steps', d: 'You see it working early and steer as we go.' },
-    { t: 'Looked after', d: 'We stay around once it’s live: fixes, changes, questions.' },
+    { t: 'Looked after', d: 'We stay around once it’s live: fixes, changes, questions. The quote says how, and what it costs.' },
   ],
   why: [
     { icon: 'map-pin', t: 'Local, and happy to meet', d: 'Based in Athlone. We’ll come to you anywhere around the Midlands, and work remotely across Ireland.' },
@@ -25,10 +25,10 @@ export default {
     { icon: 'shield', t: 'Careful with your data', d: 'The written plan says where your data will be kept and why, before anything is set up. In the EU wherever we can. If the service we propose for the job keeps data outside the EU (a shop platform, for example), it says so before you decide: where the data goes, why, and the legal safeguard. GDPR-minded from day one.' },
   ],
   faqs: [
-    { q: 'How much does it cost?', a: 'It depends on the job, so we don’t publish prices. The first call is free, and you get a written quote before any work starts. No surprises.' },
+    { q: 'How much does it cost?', a: 'It depends on the job, so we don’t publish prices. The first call is free, and you get a written quote with a fixed price before any work starts. Anything extra gets its own written price, agreed first. No surprises.' },
     { q: 'We’re a small business. Is this for us?', a: 'Yes. We build for businesses with a handful of people, where a few hours saved every week makes a real difference.' },
     { q: 'Do you come to us?', a: 'Yes, anywhere around the Midlands, at the points where being in the room matters: when the work starts, when we map out how things are done today, when we show you what we’ve built, and on delivery. The work in between happens remotely, across Ireland.' },
-    { q: 'How long does a project take?', a: 'Small automations can be running within a couple of weeks; bigger apps are built in stages so you can use the first parts early.' },
+    { q: 'How long does a project take?', a: 'It depends on the job. You get the first part working early, and the written quote sets out what comes when.' },
     { q: 'What if you’re not around one day?', a: 'You own the code, the data and the accounts, and everything is documented, so another developer can pick it up.' },
     { q: 'Do you do AI?', a: 'Where it genuinely helps, yes: sorting emails, reading invoices, answering common questions. For bigger data projects we work with a partner team.' },
   ],
