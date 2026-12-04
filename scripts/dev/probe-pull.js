@@ -13,7 +13,7 @@
       // Only the reeling counts: the hand has hooked (stopped moving); while the arm shoots out the gap grows by design
       const h = hx(), gap = (flip ? lead - h : h - lead);
       if (!pull) pull = { start: null, last: gap, hand: h };
-      const hooked = Math.abs(h - pull.hand) < 0.5; pull.hand = h;
+      const hooked = Math.abs(h - pull.hand) < 0.5 && Math.abs(gap) > 4; pull.hand = h;   // not while it waits at his shoulder (2026-12-04)
       if (hooked) {
         if (pull.start === null) pull.start = gap;
         else { if (gap > pull.last + 1.5) pushes++; if (gap < -3) pushes++; }      // moving away from the hook, or past it
@@ -25,7 +25,7 @@
     requestAnimationFrame(watch);
   })();
   await sleep(7000);
-  const room = document.querySelector('[data-room]');
+  const room = document.querySelector('[data-room], #demo');
   scrollTo(0, room.getBoundingClientRect().top + scrollY - 200);
   await sleep(SECS * 1000);
   log.push('pushes (arm used as a pole): ' + pushes);

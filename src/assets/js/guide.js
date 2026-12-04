@@ -277,11 +277,14 @@
   function arm1Line() { var s = shoulder1(); bar(arm1, hand1, s.x, s.y, anchorX, hh()); }
   function arm1On() { arm1.classList.add('on'); hand1.classList.add('on'); crewEl.classList.add('extend'); }   // his own arm folds away
   function arm1Off() { arm1.classList.remove('on'); hand1.classList.remove('on'); crewEl.classList.remove('extend'); }
+  // An arm shows only once it's at his shoulder (2026-12-04): its first animated frame comes a frame after 'on',
+  // and for that frame it showed wherever it was last left (probe-landing's detached frames).
+  function armAt(el, hand, s) { bar(el, hand, s.x, s.y, s.x, s.y); }
   // Shoots up from his hand and clamps the top bar
   function clampTopBar() {
     var g = ++arm1Gen, h = shoulder1();
     anchorX = h.x;
-    arm1On(); crewEl.classList.add('hang');
+    armAt(arm1, hand1, h); arm1On(); crewEl.classList.add('hang');
     return anim(reduced ? 0 : GRAB_MS, function (k) { var s = shoulder1(); bar(arm1, hand1, s.x, s.y, anchorX, lerp(s.y, hh(), easeOut(k))); }, function () { return g === arm1Gen; });
   }
   // Unclamps and retracts into his shoulder
@@ -372,8 +375,8 @@
     var lead = cw() * (flipped() ? 12 : 66) / 78;                   // his leading shoulder, in the direction of the pull
     var hook = { x: landX + lead, y: toHome ? ty + ch() * 54 / 104 : ty + ch() - dangle() };   // the top he lands on
     var land = { x: landX, y: ty };
-    arm2.classList.add('on'); grip.classList.add('on');
     var s0 = shoulderAt();
+    armAt(arm2, grip, s0); arm2.classList.add('on'); grip.classList.add('on');
     return tween(FIRE_MS, easeOut, function (e) {
       var x = lerp(s0.x, hook.x, e), y = lerp(s0.y, hook.y, e);
       bar(arm2, grip, s0.x, s0.y, x, y);
@@ -496,7 +499,7 @@
     var alive = function () { return g === walkGen && perch === el; };
     crewEl.classList.toggle('flip', target().x < at().x + cw() / 2);
     crewEl.classList.add('extend');
-    arm2.classList.add('on'); grip.classList.add('on');
+    armAt(arm2, grip, shoulder1()); arm2.classList.add('on'); grip.classList.add('on');
     return anim(420, function (q) { var s0 = shoulder1(), t = target(), e = easeOut(q); bar(arm2, grip, s0.x, s0.y, lerp(s0.x, t.x, e), lerp(s0.y, t.y, e)); }, alive)
       .then(function (ok) {
         if (!ok) return false;
@@ -655,7 +658,7 @@
     var from = function () { return useArm1Side ? shoulder1() : shoulderAt(); };
     var target = function () { var r = dialEl().getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; };
     if (useArm1Side) crewEl.classList.add('extend');
-    arm2.classList.add('on'); grip.classList.add('on');
+    armAt(arm2, grip, from()); arm2.classList.add('on'); grip.classList.add('on');
     say(TV_LINES[(Math.random() * TV_LINES.length) | 0], 3000);
     var alive = function () { return g === tvGen; };
     anim(reduced ? 0 : 450, function (k) { var s0 = from(), t = target(), e = easeOut(k); bar(arm2, grip, s0.x, s0.y, lerp(s0.x, t.x, e), lerp(s0.y, t.y, e)); }, alive)
